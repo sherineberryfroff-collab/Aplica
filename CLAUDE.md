@@ -180,7 +180,7 @@ Antes de esa línea: el caption propuesto y cualquier duda o aviso.
 
 ## 9. Berry Studio — montar a la vista de Sherine (obligatorio)
 
-Editor: https://claude.ai/artifact/RxPmtpRAuXRhUVKAzcVWJg (base de datos: colecciones `episodios` y `proceso`).
+Editor: https://claude.ai/artifact/VEaSxm3BJPZYVQ2FcTDGzX (base de datos: colecciones `episodios` y `proceso`).
 Sherine quiere **ver todo el proceso de edición en directo**. En cada montaje:
 1. Abre el editor (`Artifact action: open`) y pon el episodio en `estado: "renderizando"`.
 2. **Antes de cada paso**, escribe un doc en `proceso` (`ep`, `version`, `orden`, `fase`, `titulo`, `detalle`, `img`, `estado: "en curso"`)
@@ -218,5 +218,8 @@ vídeo pequeño, letra a mano, subtítulos pequeños y fijos, cámara tranquila.
 Versión suya: `"estilo": "berry"` en el montaje.json + `MODELO_RECORTE=.../selfie.tflite`, con `animar.py`. Ejemplo: `episodios/2026-12-22_bali_estilo-berry.json`.
 - DM Serif Italic en minúscula (título) + `CaveatBrush` (a mano; cambiarla por la letra real de Sherine si la manda) + Inter (subtítulos). Paleta de 1b.
 - Eventos: `detras`, `fichas`, `noche` (van detrás de ella) · `lista`, `buscador`, `opciones`, `validez`, `escrito` · `papel` y `mitad` (pantalla crema).
+- Añadidos el 22/12/2026 (Sherine pidió probarlos; falta su opinión del resultado): `pasos` (progreso 1-5), `calendario`, `marca` (colaboración, sin logo), `etapas`,
+  `lista` con `todas` + « enregistre-la » al final, firma `serie` (« berry101 ») los 4 primeros segundos, subtítulos por frases, encuadre algo más cerca en cada corte.
+  Ejemplo: `episodios/2026-12-22_berry101_bali.json`. Alternar tarjetas con momentos en los que solo está ella.
 - El título detrás solo puede quedar tapado en parte: que siempre se lea la palabra entera.
 - Inspirarse en las referencias, no copiar sus textos, logos ni planos.
