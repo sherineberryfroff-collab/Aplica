@@ -23,7 +23,7 @@
   ],
   [
    55.26,
-   69.03
+   70.76
   ]
  ],
  "palabras": [
@@ -1855,9 +1855,17 @@
    "giro": 1.5
   },
   {
-   "tipo": "lista",
+   "tipo": "comentario",
    "desde": 66.55,
-   "hasta": 69.4,
+   "hasta": 69.0,
+   "sobre": "dis-moi en commentaire",
+   "texto": "je viens à Bali en…",
+   "escribe": 67.1
+  },
+  {
+   "tipo": "lista",
+   "desde": 69.0,
+   "hasta": 70.9,
    "titulo": "avant Bali",
    "filas": [
     "visa",
@@ -1869,12 +1877,12 @@
    "activa": 9,
    "todas": true,
    "nota": "enregistre-la",
-   "nota_desde": 67.7
+   "nota_desde": 69.5
   }
  ],
  "estilo": "berry",
  "serie": {
-  "texto": "berry101",
+  "texto": "Conseils - Bali",
   "hasta": 4.0
  }
 }

@@ -177,6 +177,8 @@ Antes de esa línea: el caption propuesto y cualquier duda o aviso.
 
 - 2026-11-23 — Ficha creada a partir del análisis de sus datos Metricool.
 - 2026-12-22 — Para vídeos a cámara, el estilo base es `berry` (sección 10). Sustituye a `premium` y a los efectos de la formación. Quiere añadirle b-roll: solo con planos suyos.
+- 2026-12-22 — Conservar SIEMPRE su despedida original (« je te retrouve dans une prochaine vidéo ») y poner una llamada a comentar al final. Gana a la regla A.7 (« nada de outro »).
+- 2026-12-22 — Quiere el export en 4K 60 fps: `animar.py … --4k60` con el original de Drive. Lo que adjunta en el chat llega comprimido a 720p: no montar con eso.
 
 ## 9. Berry Studio — montar a la vista de Sherine (obligatorio)
 

@@ -1,4 +1,5 @@
 // node render.mjs props.json salida.mp4 carpetaPublic [fotograma,fotograma...]
+// TRAMO=a-b en el entorno: solo esos fotogramas. props.escala = 2 → 2160x3840
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -13,11 +14,11 @@ const comun = {serveUrl, inputProps, browserExecutable: process.env.NAVEGADOR ||
 const composition = await selectComposition({...comun, id: inputProps.composicion || 'Reel'});
 if (fotos) {
   for (const f of fotos.split(',')) {
-    await renderStill({...comun, composition, frame: Number(f), output: `${salida}_${f.padStart(4, '0')}.jpeg`, imageFormat: 'jpeg', scale: 0.5});
+    await renderStill({...comun, composition, frame: Number(f), output: `${salida}_${f.padStart(4, '0')}.jpeg`, imageFormat: 'jpeg', scale: Number(process.env.ESCALA_FOTO || 0.5)});
   }
 } else {
   let ult = -1;
-  await renderMedia({...comun, composition, codec: 'h264', crf: 17, muted: true, outputLocation: salida, concurrency: Number(process.env.HILOS || 4), imageFormat: 'jpeg', jpegQuality: 92,
+  await renderMedia({...comun, composition, codec: 'h264', scale: inputProps.escala || 1, frameRange: process.env.TRAMO ? process.env.TRAMO.split('-').map(Number) : null, crf: inputProps.escala > 1 ? 18 : 17, muted: true, outputLocation: salida, concurrency: Number(process.env.HILOS || 4), imageFormat: 'jpeg', jpegQuality: inputProps.escala > 1 ? 95 : 92,
     onProgress: ({progress}) => { const p = Math.floor(progress * 10); if (p > ult) { ult = p; console.log(`${p * 10}%`); } }});
 }
 console.log('OK');

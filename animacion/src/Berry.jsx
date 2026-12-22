@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, OffthreadVideo, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, OffthreadVideo, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Icono} from './iconos.jsx';
 // Estilo "berry": profundidad (cosas detrás de Sherine), tarjetas crema, letra a mano, cámara tranquila.
 const FPS = 30, HUESO = '#F4F1EC', ARENA = '#D8C3A5', SELVA = '#4A5A3C', SOL = '#E8C547', NEGRO = '#111111';
@@ -109,6 +109,13 @@ const Marca = ({e, t}) => { const p = pres(e, t);
     <div><div style={{fontFamily: SUB, fontSize: 36, color: SELVA}}>{e.sobre}</div><div style={{fontFamily: SERIF, fontSize: 84, lineHeight: 1}}>{e.texto}</div>
       <Mano t={t} a={e.nota_desde} d={0.4} px={56} color={NEGRO} estilo={{marginTop: 6}}>{e.nota}</Mano></div></Tarjeta>; };
 
+// llamada a comentar: frase a mano + campo de comentario que se escribe solo
+const Comentario = ({e, t}) => { const p = pres(e, t), n = Math.floor(interpolate(t, [e.escribe, e.escribe + e.texto.length * 0.045], [0, e.texto.length], lim));
+  return <><div style={{position: 'absolute', top: 262, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: 'rotate(-2deg)', filter: 'drop-shadow(0 4px 14px rgba(0,0,0,.6))'}}><Mano t={t} a={e.desde + 0.1} d={0.5} px={96}>{e.sobre}</Mano></div>
+    <Tarjeta p={p} w={800} top={392} estilo={{borderRadius: 60, display: 'flex', alignItems: 'center', gap: 24, height: 118, padding: '0 40px'}}>
+      <Icono nombre="bocadillo" px={64} color={SELVA} />
+      <span style={{fontFamily: SUB, fontSize: 46}}>{e.texto.slice(0, n)}<span style={{opacity: Math.floor(t * 2.5) % 2 ? 0 : 1, color: SOL}}>|</span></span></Tarjeta></>; };
+
 const Etapas = ({e, t}) => { const o = interpolate(t, [e.hasta - 0.25, e.hasta], [1, 0], lim), n = e.etapas.length;
   return <div style={{position: 'absolute', top: 300, left: 0, width: 1080, height: 260, opacity: o}}>
     {e.etapas.map((s, i) => { const x = 210 + i * 330, r = muelle(t, s.a, 13);
@@ -123,9 +130,9 @@ const Subs = ({t, grupos, y, oscuro}) => { const g = grupos.find((k) => t >= k.a
     {g.palabras.map((w, i) => <span key={i} style={{color: oscuro ? NEGRO : w.clave ? SOL : '#fff', opacity: interpolate(t, [g.a, g.a + 0.12], [0, 1], lim)}}>{w.t}{i < g.palabras.length - 1 ? ' ' : ''}</span>)}</div>; };
 
 const CAPA = {detras: Detras, fichas: Fichas};
-const FRENTE = {lista: Lista, buscador: Buscador, opciones: Opciones, validez: Validez, escrito: Escrito, papel: Papel, mitad: Mitad, pasos: Pasos, calendario: Calendario, marca: Marca, etapas: Etapas};
+const FRENTE = {lista: Lista, buscador: Buscador, opciones: Opciones, validez: Validez, escrito: Escrito, papel: Papel, mitad: Mitad, pasos: Pasos, calendario: Calendario, comentario: Comentario, marca: Marca, etapas: Etapas};
 export const Berry = ({video, eventos, grupos, cortes = [], serie}) => {
-  const f = useCurrentFrame(), t = f / FPS;
+  const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps;
   const ev = (k) => eventos.find((e) => e.tipo === k && t >= e.desde && t < e.hasta);
   const pa = ev('papel'), mi = ev('mitad'), noche = ev('noche');
   const k = pa ? Math.min(va(t, pa.desde, 0.6), interpolate(t, [pa.hasta - 0.3, pa.hasta], [1, pa.sigue ? 1 : 0], lim)) : 0;
@@ -156,6 +163,6 @@ export const Berry = ({video, eventos, grupos, cortes = [], serie}) => {
     {serie && <div style={{position: 'absolute', top: 1250, left: 70, fontFamily: SERIF, fontSize: 46, color: HUESO, textShadow: '0 2px 14px rgba(0,0,0,.7)', opacity: interpolate(t, [serie.hasta - 0.4, serie.hasta], [1, 0], lim)}}>{serie.texto}</div>}
     {pa && pa.nota && <Nota e={pa} t={t} />}
     {!eventos.some((e) => e.sin_subs && t >= e.desde && t < e.hasta) && <Subs t={t} grupos={grupos} y={mez(mez(1400, 1580, k), 872, mi ? de : 0)} oscuro={(k > 0.6 || !!mi)} />}
-    <Img src={staticFile(`grano${f % 4}.png`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, opacity: 0.07, mixBlendMode: 'overlay'}} />
+    <Img src={staticFile(`grano${Math.floor(t * 30 + 0.001) % 4}.png`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, opacity: 0.07, mixBlendMode: 'overlay'}} />
   </AbsoluteFill>;
 };

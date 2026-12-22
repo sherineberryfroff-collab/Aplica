@@ -15,7 +15,7 @@ Además de "palabras"/"segmentos"/"claves", lee del JSON (tiempos del vídeo ORI
      icono    icono, texto                    rebote + partículas (nombres en animacion/src/iconos.jsx)
      tarjeta  sobre, valor, unidad, extra, llega, extra_desde   vídeo en tarjeta + número que sube
      estilo berry: detras, fichas, noche · lista (activa | todas, nota) · pasos (activa, texto) · buscador ·
-       opciones · validez · calendario · marca · etapas · escrito · papel (valor o texto) · mitad
+       opciones · validez · calendario · marca · comentario (sobre, texto, escribe) · etapas · escrito · papel (valor o texto) · mitad
      zoom · luz (solo desde) · panoramica (solo desde)
 Los efectos de sonido son ondas calculadas aquí (sin IA). No añade música.
 """
@@ -74,6 +74,8 @@ def pista_efectos(evs, dur, ruta):
         elif k == "fichas":
             for i in range(len(e["fichas"])): pon("pop", d + i * 0.13, 0.05)
         elif k in ("lista", "validez", "papel", "mitad", "calendario", "marca"): pon("aire", d - 0.1, 0.05)
+        elif k == "comentario":
+            for i in range(len(e["texto"])): pon("tecla", e["escribe"] + i * 0.045, 0.04)
         elif k == "etapas":
             for x in e["etapas"]: pon("pop", x["a"], 0.05)
         elif k == "buscador":
@@ -111,11 +113,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("montaje"); ap.add_argument("salida")
     ap.add_argument("--fotos"); ap.add_argument("--trabajo")
+    ap.add_argument("--4k60", dest="k4", action="store_true", help="2160x3840 a 60 fps (solo si el rush original lo es; usa una carpeta --trabajo aparte)")
+    ap.add_argument("--preparar", action="store_true", help="deja listo base, recortes y props sin renderizar")
     o = ap.parse_args()
     m = json.load(open(o.montaje))
     e = json.load(open(os.path.join(REPO, "marca", "estilos", ("clean" if m.get("estilo") == "berry" else "premium") + ".json")))
     tmp = o.trabajo or tempfile.mkdtemp(); pub = os.path.join(tmp, "public"); os.makedirs(pub, exist_ok=True)
-    segs = m["segmentos"]
+    segs = m["segmentos"]; FPS, W, H = (60, 2160, 3840) if o.k4 else (30, 1080, 1920)
     def nuevo(t):
         acc = 0.0
         for a, b in segs:
@@ -133,7 +137,7 @@ def main():
                  "colorbalance=rs=.02:bs=-.03:rm=.02:bm=-.02") if m.get("estilo") == "berry" else ""
         for i, (a, b) in enumerate(segs):
             d = b - a; ent += ["-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", m["video"]]
-            fc += [f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,setpts=PTS-STARTPTS{color}[v{i}]",
+            fc += [f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,setpts=PTS-STARTPTS{color}[v{i}]",
                    f"[{i}:a]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0, d - .008):.3f}:d=0.008[a{i}]"]
         fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v][a];[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
         subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[ao]", "-c:v", "libx264",
@@ -146,8 +150,8 @@ def main():
     if m.get("estilo") == "berry":
         # solo se recorta donde hay algo detrás de ella; lo ya recortado se reutiliza
         modelo = os.environ.get("MODELO_RECORTE") or sys.exit("Falta MODELO_RECORTE=ruta/selfie.tflite (ver recorte.py)")
-        tr = [(int(nuevo(x["desde"]) * 30), int(nuevo(x["hasta"]) * 30) + 1) for x in m["eventos"] if x["tipo"] in ("detras", "fichas", "noche")]
-        falta = [r for r in tr if not all(os.path.exists(os.path.join(pub, "rec", f"p{n:05d}.webp")) for n in range(r[0], min(r[1], int(dur * 30))))]
+        tr = [(int(nuevo(x["desde"]) * FPS), int(nuevo(x["hasta"]) * FPS) + 1) for x in m["eventos"] if x["tipo"] in ("detras", "fichas", "noche")]
+        falta = [r for r in tr if not all(os.path.exists(os.path.join(pub, "rec", f"p{n:05d}.webp")) for n in range(r[0], min(r[1], int(dur * FPS))))]
         if falta:
             subprocess.run([sys.executable, os.path.join(REPO, "scripts", "recorte.py"), base, os.path.join(pub, "rec"), "--modelo", modelo,
                             "--tramos", ",".join(f"{a}-{b}" for a, b in falta)], check=True)
@@ -158,7 +162,7 @@ def main():
     gg = [{"a": g[0]["a"], "b": min(g[-1]["b"] + 0.35, gs[i + 1][0]["a"] if i + 1 < len(gs) else dur),
            "palabras": [{"t": w["t"].rstrip(",.;:") if j == len(g) - 1 else w["t"], "a": w["a"], "clave": norm(w["t"]) in claves} for j, w in enumerate(g)]}
           for i, g in enumerate(gs)]
-    TIEMPOS = ("desde", "hasta", "llega", "cuenta_desde", "extra_desde", "cuenta", "nota_desde", "elige", "llena", "a")
+    TIEMPOS = ("desde", "hasta", "llega", "cuenta_desde", "extra_desde", "cuenta", "nota_desde", "elige", "llena", "escribe", "a")
     def mapa(x):
         return {k: (nuevo(v) if k in TIEMPOS else [mapa(y) if isinstance(y, dict) else y for y in v] if isinstance(v, list) else v) for k, v in x.items()}
     evs = [dict(hasta=0, **mapa(x)) if "hasta" not in x else mapa(x) for x in m.get("eventos", [])]
@@ -166,12 +170,13 @@ def main():
     for a, b in segs[:-1]: acc += b - a; propios.append(acc)
     cam = sorted({round(c, 3) for c in propios + [nuevo(c) for c in m.get("cortes_camara", [])]})
     props = os.path.join(tmp, "props.json")
-    json.dump({"serie": mapa(m["serie"]) if m.get("serie") else None, "composicion": "Berry" if m.get("estilo") == "berry" else "Reel", "video": "base.mp4", "duracion": dur, "eventos": evs, "capitulos": [mapa(c) for c in m.get("capitulos", [])], "grupos": gg, "cortes": cam, "claves": sorted(claves)},
+    json.dump({"serie": mapa(m["serie"]) if m.get("serie") else None, "composicion": "Berry" if m.get("estilo") == "berry" else "Reel", "video": "base.mp4", "fps": FPS, "escala": W // 1080, "duracion": dur, "eventos": evs, "capitulos": [mapa(c) for c in m.get("capitulos", [])], "grupos": gg, "cortes": cam, "claves": sorted(claves)},
               open(props, "w"), ensure_ascii=False)
 
+    if o.preparar: pista_efectos(evs, dur, os.path.join(tmp, "fx.wav")); print("OK preparado"); return
     cmd = ["node", os.path.join(REPO, "animacion", "render.mjs"), props]
     if o.fotos:
-        fs = ",".join(str(int(nuevo(float(x)) * 30)) for x in o.fotos.split(","))
+        fs = ",".join(str(int(nuevo(float(x)) * FPS)) for x in o.fotos.split(","))
         subprocess.run(cmd + [os.path.abspath(o.salida), pub, fs], check=True); return
     mudo, fx = os.path.join(tmp, "mudo.mp4"), os.path.join(tmp, "fx.wav")
     subprocess.run(cmd + [mudo, pub], check=True)
