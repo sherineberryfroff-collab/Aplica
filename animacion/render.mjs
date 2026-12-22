@@ -10,7 +10,8 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const inputProps = JSON.parse(fs.readFileSync(props, 'utf8'));
 const serveUrl = await bundle({entryPoint: path.join(aqui, 'src/index.jsx'), publicDir: path.resolve(publico)});
 const exe = ['/opt/pw-browsers/chromium_headless_shell', '/opt/pw-browsers/headless_shell'].find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
-const comun = {serveUrl, inputProps, browserExecutable: process.env.NAVEGADOR || exe || null, chromeMode: process.env.NAVEGADOR ? 'chrome-for-testing' : 'headless-shell', timeoutInMilliseconds: 60000};
+const comun = {serveUrl, inputProps, browserExecutable: process.env.NAVEGADOR || exe || null, chromeMode: process.env.NAVEGADOR ? 'chrome-for-testing' : 'headless-shell', timeoutInMilliseconds: 120000,
+  offthreadVideoCacheSizeInBytes: Number(process.env.CACHE_MB || (inputProps.escala > 1 ? 700 : 2000)) * 1024 * 1024};
 const composition = await selectComposition({...comun, id: inputProps.composicion || 'Reel'});
 if (fotos) {
   for (const f of fotos.split(',')) {
