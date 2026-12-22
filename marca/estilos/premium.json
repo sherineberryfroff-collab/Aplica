@@ -1,0 +1,20 @@
+{
+ "nombre": "Premium",
+ "sub_fuente": "PlayfairDisplay-Italic.ttf",
+ "sub_px": 102,
+ "sub_color": "#F4F1EC",
+ "clave_color": "#E8C547",
+ "mayus": false,
+ "max_palabras": 3,
+ "sub_y": 1400,
+ "modo": "aparece",
+ "sombra": 0.75,
+ "tit_fuente": "ArchivoBlack-Regular.ttf",
+ "tit_px": 84,
+ "tit_color": "#F4F1EC",
+ "sobre_fuente": "PlayfairDisplay-Italic.ttf",
+ "sobre_px": 58,
+ "sobre_color": "#E8C547",
+ "tit_mayus": true,
+ "zoom": 1.06
+}

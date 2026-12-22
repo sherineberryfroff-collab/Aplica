@@ -1,0 +1,21 @@
+{
+ "nombre": "Pop",
+ "sub_fuente": "Nunito-Black.ttf",
+ "sub_px": 96,
+ "sub_color": "#111111",
+ "clave_color": "#C2410C",
+ "mayus": false,
+ "max_palabras": 2,
+ "sub_y": 1400,
+ "modo": "rebote",
+ "burbuja": "#F4F1EC",
+ "sombra": 0,
+ "tit_fuente": "Nunito-Black.ttf",
+ "tit_px": 108,
+ "tit_color": "#F4F1EC",
+ "sobre_fuente": "Nunito-Black.ttf",
+ "sobre_px": 62,
+ "sobre_color": "#E8C547",
+ "tit_mayus": false,
+ "zoom": 1.08
+}

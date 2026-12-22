@@ -187,3 +187,15 @@ Sherine quiere **ver todo el proceso de edición en directo**. En cada montaje:
    (tira con los segundos elegidos en amarillo `#E8C547` + por qué) → Montar (orden, color, títulos, sonido) → Exportar.
 3. Sube las imágenes como assets del artefacto y el vídeo final en versión ligera (720×1280, <15 MB); actualiza `planos`, `video_url`, `version`, `estado: "listo"`.
 4. Si Sherine ha guardado cambios (`estado: "cambios_pedidos"`), léelos (planos, notas, calidez, audio) antes de montar y respétalos.
+
+## 10. Motores de corte y de estilo (22/12/2026)
+
+Para vídeos a cámara (`montar.py` sigue siendo para vlog/gym por planos):
+1. `bash scripts/instalar.sh` (una vez por máquina).
+2. `python scripts/derush.py VIDEO montaje.json --modelo RUTA/small.pt` → transcribe, propone cortes (silencios > 0,3 s, "euh", tomas repetidas) y **avisa** de lo dudoso.
+3. **Leer la transcripción entera** y corregir en `montaje.json` lo que Whisper oye mal. Nombres propios que se repiten → `marca/vocabulario.json`.
+4. Rellenar `titulos`, `claves` y `zooms`. Enseñar a Sherine la tabla *momento / lo que dices / efecto* y **esperar su OK antes del render completo**.
+5. `python scripts/subtitular.py montaje.json ESTILO salida.mp4` (`--hasta 12` para una prueba corta). Mirar fotogramas antes de entregar.
+
+Estilos en `marca/estilos/`: `premium`, `energie`, `clean`, `pop`.
+**PENDIENTE: Sherine está eligiendo un estilo nuevo a partir de su formación.** Hasta que elija, sigue vigente la identidad de 1b; cuando elija, apuntarlo aquí y en 1b.

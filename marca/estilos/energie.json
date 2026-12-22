@@ -1,0 +1,21 @@
+{
+ "nombre": "Énergie",
+ "sub_fuente": "Anton-Regular.ttf",
+ "sub_px": 138,
+ "sub_color": "#FFFFFF",
+ "clave_color": "#F5E642",
+ "mayus": true,
+ "max_palabras": 2,
+ "sub_y": 1400,
+ "modo": "activa",
+ "sombra": 0.6,
+ "borde": 7,
+ "tit_fuente": "Anton-Regular.ttf",
+ "tit_px": 124,
+ "tit_color": "#F5E642",
+ "sobre_fuente": "Anton-Regular.ttf",
+ "sobre_px": 64,
+ "sobre_color": "#FFFFFF",
+ "tit_mayus": true,
+ "zoom": 1.14
+}

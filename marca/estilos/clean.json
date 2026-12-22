@@ -1,0 +1,20 @@
+{
+ "nombre": "Clean",
+ "sub_fuente": "Inter-SemiBold.ttf",
+ "sub_px": 64,
+ "sub_color": "#FFFFFF",
+ "clave_color": "#FFFFFF",
+ "mayus": false,
+ "max_palabras": 3,
+ "sub_y": 1420,
+ "modo": "aparece",
+ "sombra": 0.7,
+ "tit_fuente": "Inter-SemiBold.ttf",
+ "tit_px": 92,
+ "tit_color": "#FFFFFF",
+ "sobre_fuente": "Inter.ttf",
+ "sobre_px": 50,
+ "sobre_color": "#D8C3A5",
+ "tit_mayus": false,
+ "zoom": 1.0
+}
