@@ -166,6 +166,8 @@ def main():
     def mapa(x):
         return {k: (nuevo(v) if k in TIEMPOS else [mapa(y) if isinstance(y, dict) else y for y in v] if isinstance(v, list) else v) for k, v in x.items()}
     evs = [dict(hasta=0, **mapa(x)) if "hasta" not in x else mapa(x) for x in m.get("eventos", [])]
+    for x, y in zip(m.get("eventos", []), evs):   # lo que acaba después del final se queda en pantalla, sin desvanecerse
+        if x.get("hasta", 0) > segs[-1][1]: y["hasta"] += x["hasta"] - segs[-1][1]
     acc, propios = 0.0, []
     for a, b in segs[:-1]: acc += b - a; propios.append(acc)
     cam = sorted({round(c, 3) for c in propios + [nuevo(c) for c in m.get("cortes_camara", [])]})
