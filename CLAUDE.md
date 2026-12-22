@@ -176,6 +176,7 @@ Antes de esa línea: el caption propuesto y cualquier duda o aviso.
 > si una contradice a otra, gana la más reciente y márcala.
 
 - 2026-11-23 — Ficha creada a partir del análisis de sus datos Metricool.
+- 2026-12-22 — Para vídeos a cámara, el estilo base es `berry` (sección 10). Sustituye a `premium` y a los efectos de la formación. Quiere añadirle b-roll: solo con planos suyos.
 
 ## 9. Berry Studio — montar a la vista de Sherine (obligatorio)
 
@@ -209,7 +210,7 @@ El formato de `eventos` está explicado al principio del script; ejemplo complet
 - Dejar siempre el gancho visible desde el primer segundo y no poner dos textos arriba a la vez.
 - Música: sigue sin añadirse (regla 0.5).
 
-### Estilo `berry` — propuesta a su imagen (22/12/2026, PENDIENTE de su OK)
+### Estilo `berry` — base APROBADA por Sherine (22/12/2026: «me gusta mucho mucho»)
 
 Sherine mandó tres referencias que le gustan (thuanm, bradfordmarais, thecreative.social). Lo que tienen en común:
 títulos y tarjetas **detrás de la persona**, tarjetas claras encima de la cabeza que enseñan lo que se dice, pantallas crema con el
