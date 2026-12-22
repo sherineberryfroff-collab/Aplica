@@ -208,3 +208,14 @@ El formato de `eventos` está explicado al principio del script; ejemplo complet
 - Primero `--fotos 1.2,5.2,...` para revisar imágenes fijas de cada animación; después el render (unos 10 min por 70 s de vídeo).
 - Dejar siempre el gancho visible desde el primer segundo y no poner dos textos arriba a la vez.
 - Música: sigue sin añadirse (regla 0.5).
+
+### Estilo `berry` — propuesta a su imagen (22/12/2026, PENDIENTE de su OK)
+
+Sherine mandó tres referencias que le gustan (thuanm, bradfordmarais, thecreative.social). Lo que tienen en común:
+títulos y tarjetas **detrás de la persona**, tarjetas claras encima de la cabeza que enseñan lo que se dice, pantallas crema con el
+vídeo pequeño, letra a mano, subtítulos pequeños y fijos, cámara tranquila. Sin partículas, destellos ni barridos.
+Versión suya: `"estilo": "berry"` en el montaje.json + `MODELO_RECORTE=.../selfie.tflite`, con `animar.py`. Ejemplo: `episodios/2026-12-22_bali_estilo-berry.json`.
+- DM Serif Italic en minúscula (título) + `CaveatBrush` (a mano; cambiarla por la letra real de Sherine si la manda) + Inter (subtítulos). Paleta de 1b.
+- Eventos: `detras`, `fichas`, `noche` (van detrás de ella) · `lista`, `buscador`, `opciones`, `validez`, `escrito` · `papel` y `mitad` (pantalla crema).
+- El título detrás solo puede quedar tapado en parte: que siempre se lea la palabra entera.
+- Inspirarse en las referencias, no copiar sus textos, logos ni planos.
