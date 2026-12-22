@@ -192,10 +192,19 @@ Sherine quiere **ver todo el proceso de edición en directo**. En cada montaje:
 
 Para vídeos a cámara (`montar.py` sigue siendo para vlog/gym por planos):
 1. `bash scripts/instalar.sh` (una vez por máquina).
-2. `python scripts/derush.py VIDEO montaje.json --modelo RUTA/small.pt` → transcribe, propone cortes (silencios > 0,3 s, "euh", tomas repetidas) y **avisa** de lo dudoso.
+2. `python scripts/derush.py VIDEO montaje.json --modelo RUTA/medium.pt` → transcribe, propone cortes (silencios > 0,3 s, "euh", tomas repetidas) y **avisa** de lo dudoso.
 3. **Leer la transcripción entera** y corregir en `montaje.json` lo que Whisper oye mal. Nombres propios que se repiten → `marca/vocabulario.json`.
 4. Rellenar `titulos`, `claves` y `zooms`. Enseñar a Sherine la tabla *momento / lo que dices / efecto* y **esperar su OK antes del render completo**.
 5. `python scripts/subtitular.py montaje.json ESTILO salida.mp4` (`--hasta 12` para una prueba corta). Mirar fotogramas antes de entregar.
 
 Estilos en `marca/estilos/`: `premium`, `energie`, `clean`, `pop`.
-**PENDIENTE: Sherine está eligiendo un estilo nuevo a partir de su formación.** Hasta que elija, sigue vigente la identidad de 1b; cuando elija, apuntarlo aquí y en 1b.
+**Sherine eligió `premium` (22/12/2026)** y pidió probarlo con todos los efectos de su formación. Falta que diga con cuáles se queda:
+hasta entonces, no aplicar los efectos a otras series ni borrar la identidad de 1b.
+
+**Motor de animación (Remotion)** — `scripts/animar.py montaje.json salida.mp4` (una vez por máquina: `cd animacion && npm install`).
+Hace gancho letra a letra, títulos 3D, frases choque con la cara desenfocada, iconos con partículas, números que suben,
+vídeo en tarjeta, cámara, transiciones de luz y panorámica, grano, color, barra de capítulos y efectos de sonido (ondas calculadas, sin IA).
+El formato de `eventos` está explicado al principio del script; ejemplo completo: `episodios/2026-12-22_bali-5-choses.json`.
+- Primero `--fotos 1.2,5.2,...` para revisar imágenes fijas de cada animación; después el render (unos 10 min por 70 s de vídeo).
+- Dejar siempre el gancho visible desde el primer segundo y no poner dos textos arriba a la vez.
+- Música: sigue sin añadirse (regla 0.5).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Motor de corte: transcribe palabra por palabra y propone los cortes de un facecam.
 
-Uso: python3 scripts/derush.py VIDEO montaje.json [--silencio 0.3] [--modelo small|ruta.pt]
+Uso: python3 scripts/derush.py VIDEO montaje.json [--silencio 0.3] [--modelo medium|ruta.pt]
 
 Quita silencios largos, "euh" y tomas repetidas (se queda con la ÚLTIMA). Cada corte cae
 en una zona de silencio medida en el audio. No renderiza: deja un JSON que se revisa
@@ -93,7 +93,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("salida")
     ap.add_argument("--silencio", type=float, default=0.3)
-    ap.add_argument("--modelo", default=os.environ.get("WHISPER_MODELO", "small"))
+    ap.add_argument("--modelo", default=os.environ.get("WHISPER_MODELO", "medium"))
     o = ap.parse_args()
 
     audio = leer_audio(o.video)

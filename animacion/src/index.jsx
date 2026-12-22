@@ -1,0 +1,8 @@
+import React from 'react';
+import {Composition, registerRoot} from 'remotion';
+import {Reel} from './Reel.jsx';
+registerRoot(() => (
+  <Composition id="Reel" component={Reel} width={1080} height={1920} fps={30} durationInFrames={300}
+    defaultProps={{duracion: 10, eventos: [], capitulos: [], grupos: [], cortes: []}}
+    calculateMetadata={({props}) => ({durationInFrames: Math.round(props.duracion * 30)})} />
+));
