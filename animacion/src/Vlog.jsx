@@ -1,6 +1,8 @@
-// Vlog: formato animado de Sherine. Capas dibujadas a mano sobre base.mp4 (ya cortada y encuadrada por vlog/base.py)
+// Vlog: formato animado de Sherine. Titulos sin contorno e incrustaciones Liquid Glass (26/12/2026) sobre base.mp4 (ya cortada y encuadrada por vlog/base.py)
 import React from 'react';
-import {AbsoluteFill, Easing, Img, OffthreadVideo, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, OffthreadVideo, continueRender, delayRender, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Vidrio} from './Berry.jsx';
+import {Icono} from './iconos.jsx';
 const MANO = 'Caveat Brush V', POP = 'Poppins V', BLANCO = '#F4F1EC', NEGRO = '#111111', SOL = '#E8C547', SELVA = '#4A5A3C', ARENA = '#D8C3A5';
 const espera = delayRender('fuentes');
 Promise.all([[MANO, 'CaveatBrush-Regular.ttf'], [POP, 'Poppins-Bold.ttf']].map(([n, f]) => new FontFace(n, `url(${staticFile(f)})`).load()))
@@ -12,23 +14,26 @@ const muelle = (t, fps, o = {}) => t < 0 ? 0 : spring({frame: t * fps, fps, conf
 const boil = (t, k = 0) => { const n = Math.floor(t * 7) + k * 13; return [Math.sin(n * 12.9) * 1.6, Math.sin(n * 7.3) * 1.2]; };
 const Capa = ({x, y, giro = 0, e = 1, k = 0, op = 1, children}) => { const {t} = usar(); const [r, d] = boil(t, k);
   return <div style={{position: 'absolute', left: x, top: y, opacity: op, transform: `translate(-50%,-50%) translate(${d}px,${-d}px) rotate(${giro + r}deg) scale(${e})`}}>{children}</div>; };
-const Trazo = ({d, p = 1, color = BLANCO, g = 9, borde = NEGRO}) => <>
+const Trazo = ({d, p = 1, color = BLANCO, g = 9, borde = null}) => <>
   {borde && <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} stroke={borde} strokeWidth={g + 9} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={p > 0.01 ? 0.85 : 0} />}
   <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} stroke={color} strokeWidth={g} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={p > 0.01 ? 1 : 0} /></>;
 const Svg = ({w, h, children}) => <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{overflow: 'visible', display: 'block'}}>{children}</svg>;
-const contorno = (n, c = NEGRO) => ({WebkitTextStroke: `${n}px ${c}`, paintOrder: 'stroke fill'});
+const contorno = () => ({textShadow: '0 6px 30px rgba(0,0,0,.5), 0 2px 7px rgba(0,0,0,.38)'});
 const Letras = ({texto, desde, px, color = BLANCO, borde = 16, paso = 0.03}) => { const {t, fps} = usar(); let i = 0;
   return <div style={{fontFamily: MANO, fontSize: px, lineHeight: 0.92, color, textAlign: 'center', whiteSpace: 'nowrap', ...contorno(borde)}}>
     {texto.split('').map((c, j) => { const e = desde < 0 ? 1 : muelle(t - desde - i++ * paso, fps); return <span key={j} style={{display: 'inline-block', whiteSpace: 'pre', transform: `translateY(${(1 - e) * 60}px) rotate(${(1 - e) * -18 + Math.sin(j * 5) * 2.5}deg) scale(${e})`}}>{c}</span>; })}</div>; };
 
-const Taza = () => <Svg w={230} h={240}><path d="M30 80 H170 L156 215 Q100 235 46 215 Z" fill={BLANCO} stroke={NEGRO} strokeWidth="10" strokeLinejoin="round" /><path d="M168 105 Q225 105 210 150 Q200 180 161 176" fill="none" stroke={NEGRO} strokeWidth="26" strokeLinecap="round" /><path d="M168 105 Q225 105 210 150 Q200 180 161 176" fill="none" stroke={BLANCO} strokeWidth="9" strokeLinecap="round" /><ellipse cx="100" cy="82" rx="68" ry="16" fill="#5b3a26" stroke={NEGRO} strokeWidth="8" /></Svg>;
-const Vapor = ({t}) => <Svg w={140} h={90}>{[20, 65, 110].map((x, i) => <Trazo key={i} g={7} d={`M${x} 85 q-18 -20 0 -40 q18 -20 0 -40`} p={(t * 1.4 + i * 0.25) % 1} />)}</Svg>;
-const Lata = () => <Svg w={150} h={270}><path d="M28 34 L122 34 L138 62 V226 L122 250 H28 L12 226 V62 Z" fill={SOL} stroke={NEGRO} strokeWidth="10" strokeLinejoin="round" /><path d="M12 150 L138 95 V226 L122 250 H28 L12 226 Z" fill={SELVA} stroke="none" opacity=".95" /><path d="M28 34 L122 34 L138 62 V226 L122 250 H28 L12 226 V62 Z" fill="none" stroke={NEGRO} strokeWidth="10" strokeLinejoin="round" /><path d="M84 88 L48 158 H76 L62 212 L106 132 H78 Z" fill={BLANCO} stroke={NEGRO} strokeWidth="7" strokeLinejoin="round" /></Svg>;
-const KWay = () => <Svg w={250} h={270}><path d="M88 60 Q125 0 162 60 L215 95 L238 190 L200 200 L190 150 V252 H60 V150 L50 200 L12 190 L35 95 Z" fill={SOL} stroke={NEGRO} strokeWidth="10" strokeLinejoin="round" /><path d="M96 68 Q125 30 154 68 Q125 96 96 68 Z" fill={NEGRO} /><path d="M125 92 V250" stroke={NEGRO} strokeWidth="6" /><path d="M75 195 h32 M143 195 h32" stroke={NEGRO} strokeWidth="6" strokeLinecap="round" /></Svg>;
+// casilla de cristal con un icono de linea que se mueve
+const Casilla = ({lado = 236, children}) => <Vidrio tono="rgba(17,17,17,.26)" radio={66} estilo={{position: 'relative', width: lado, height: lado, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{children}</Vidrio>;
+const lin = {fill: 'none', stroke: '#fff', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round'};
+const Dib = ({px = 150, children}) => <svg width={px} height={px} viewBox="0 0 24 24" {...lin} style={{filter: 'drop-shadow(0 2px 8px rgba(0,0,0,.35))', overflow: 'visible'}}>{children}</svg>;
+const Taza = ({t}) => <Dib><path d="M4 10h12.500v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M16.500 11.500h1.800a2.700 2.700 0 0 1 0 5.400h-1.900" />{[7, 10.2, 13.4].map((x, i) => <path key={i} d={`M${x} 7.300q-1.200-1.300 0-2.600q1.200-1.300 0-2.600`} pathLength={1} strokeDasharray="0.6 1" strokeDashoffset={1.2 - ((t * 1.3 + i * 0.3) % 1.6)} />)}</Dib>;
+const Lata = ({t}) => <Dib><path d="M7.500 2.500h9l1.500 3v13l-1.500 3h-9l-1.500-3v-13zM6 5.500h12M6 18.500h12" /><path d="M13 8l-3.400 4.600h2.600l-1.200 3.600 3.600-4.900H12z" fill={SOL} stroke={SOL} opacity={0.75 + 0.25 * Math.sin(t * 16)} /></Dib>;
+const KWay = () => <Dib><path d="M8.500 6.200Q12 .8 15.500 6.200L20 8.500 21.500 16l-3 .7-1-3.700v8.200h-11V13l-1 3.700-3-.7L4 8.500z" /><path d="M9.300 6.600Q12 3.800 14.700 6.600Q12 9.200 9.300 6.600zM12 8.800v12.400M8.500 16.500h1.800M13.700 16.500h1.800" /></Dib>;
 
-const Chip = ({desde, dur, hora, lugar, y = 300}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || q > dur) return null; const e = muelle(q, fps), s = interpolate(q, [dur - 0.2, dur], [1, 0], lim);
-  return <Capa x={540} y={y} giro={-4} e={e * s} k={3}><div style={{textAlign: 'center'}}><div style={{fontFamily: MANO, fontSize: 176, lineHeight: 0.9, color: BLANCO, ...contorno(20)}}>{hora}</div>
-    <div style={{display: 'inline-block', marginTop: 4, background: SOL, color: NEGRO, fontFamily: MANO, fontSize: 62, padding: '2px 30px 8px', transform: 'rotate(2deg)', clipPath: `inset(0 ${100 - interpolate(q, [0.15, 0.4], [0, 100], lim)}% 0 0)`}}>{lugar}</div></div></Capa>; };
+const Chip = ({desde, dur, hora, lugar, icono, y = 300}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || q > dur) return null; const e = muelle(q, fps, {damping: 14}), s = interpolate(q, [dur - 0.18, dur], [1, 0], lim);
+  return <div style={{position: 'absolute', left: 540, top: y, transform: `translate(-50%,-50%) translateY(${(1 - e) * 60}px) scale(${(0.8 + 0.2 * e) * (0.9 + 0.1 * s)})`}}><Vidrio tono="rgba(17,17,17,.26)" radio={70} estilo={{position: 'relative', display: 'flex', alignItems: 'center', gap: 30, padding: '20px 54px 24px 40px', whiteSpace: 'nowrap'}}>
+    <Icono nombre={icono} px={122} color="#fff" /><div style={{fontFamily: MANO, color: '#fff'}}><div style={{fontSize: 128, lineHeight: 0.92}}>{hora}</div><div style={{fontSize: 58, lineHeight: 1, color: SOL, clipPath: `inset(-20% ${100 - interpolate(q, [0.15, 0.45], [0, 104], lim)}% -20% 0)`}}>{lugar}</div></div></Vidrio></div>; };
 
 const Subs = ({planos}) => { const {t, fps} = usar(); const p = planos.find((x) => t >= x.t && t < x.t + x.d); if (!p || !p.pal.length) return null;
   const i = p.pal.findLastIndex((x) => t >= x[0] - 0.02); if (i < 0) return null; const [ini, tx] = p.pal[i]; if (i === p.pal.length - 1 && t > ini + 1.3) return null;
@@ -42,22 +47,26 @@ const Gancho = ({d}) => { const {t} = usar(); if (t > d) return null; const [a] 
     <Capa x={540} y={735} giro={-4} k={1}><Letras texto="le plus au monde" desde={-1} px={136} /></Capa>
     {[[190, 1000], [450, 940], [860, 1010]].map(([x, y], i) => <Capa key={i} x={x} y={y + a} k={i}><Svg w={80} h={170}><Trazo g={10} color={SOL} d="M40 165 q-40 -38 0 -76 q40 -38 0 -80" p={interpolate(t, [0.05 + i * 0.1, 0.5 + i * 0.1], [0.35, 1], lim)} /></Svg></Capa>)}</>; };
 
-const Foto = ({p}) => { const {t, fps} = usar(); const q = t - p.t; if (q < 0 || q >= p.d) return null; const e = muelle(q, fps, {damping: 10});
-  return <AbsoluteFill style={{background: SELVA}}>
-    <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: 18}, (_, i) => { const a = (i / 18) * Math.PI * 2 + q * 0.35, b = a + 0.17; return <path key={i} d={`M540 1000 L${540 + 1600 * Math.cos(a)} ${1000 + 1600 * Math.sin(a)} L${540 + 1600 * Math.cos(b)} ${1000 + 1600 * Math.sin(b)} Z`} fill={ARENA} opacity=".28" />; })}</svg>
-    <Img src={staticFile('sherine.png')} style={{position: 'absolute', left: 40, top: 480, width: 1000, transformOrigin: '50% 100%', transform: `rotate(${-3 * e}deg) scale(${0.86 + 0.14 * e})`, filter: 'drop-shadow(0 14px 26px rgba(0,0,0,.4))'}} />
-    <Capa x={540} y={330} giro={-4} k={2}><Letras texto="mission" desde={p.t + 0.02} px={150} /></Capa><Capa x={540} y={480} giro={-4} k={2}><Letras texto="durian" desde={p.t + 0.16} px={250} color={SOL} borde={24} /></Capa>
-    <AbsoluteFill style={{background: '#fff', opacity: interpolate(q, [0, 0.14], [0.9, 0], lim)}} /></AbsoluteFill>; };
+const Foto = ({p}) => { const {t, fps} = usar(); const q = t - p.t; if (q < 0 || q >= p.d) return null; const e = muelle(q, fps, {damping: 12});
+  return <AbsoluteFill><AbsoluteFill style={{backdropFilter: 'blur(26px) brightness(.72) saturate(1.1)'}} />
+    <Vidrio tono="rgba(17,17,17,.26)" radio={80} estilo={{position: 'absolute', left: 90, top: 200, width: 900, height: 1180, transform: `scale(${0.85 + 0.15 * e})`}} />
+    <Capa x={540} y={340} giro={-3} k={2}><Letras texto="mission" desde={p.t + 0.02} px={140} /></Capa><Capa x={540} y={500} giro={-3} k={2}><Letras texto="durian" desde={p.t + 0.14} px={270} color={SOL} /></Capa>
+    <Img src={staticFile('sherine_limpia.png')} style={{position: 'absolute', left: 30, top: 545, width: 1020, transformOrigin: '50% 100%', transform: `translateY(${(1 - e) * 160}px) scale(${0.9 + 0.1 * e})`, filter: 'drop-shadow(0 16px 34px rgba(0,0,0,.45))'}} />
+    <AbsoluteFill style={{background: '#fff', opacity: interpolate(q, [0, 0.14], [0.85, 0], lim)}} /></AbsoluteFill>; };
 
-const Lluvia = ({desde, hasta}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || t > hasta) return null; const e = muelle(q, fps) * interpolate(t, [hasta - 0.25, hasta], [1, 0], lim);
-  return <><Capa x={540} y={300} e={e * 1.15} k={4}><Svg w={620} h={250}><path d="M110 215 Q20 205 40 135 Q55 85 125 98 Q150 25 245 38 Q320 -15 395 50 Q490 25 515 105 Q600 110 590 170 Q580 220 510 215 Z" fill={BLANCO} stroke={NEGRO} strokeWidth="13" strokeLinejoin="round" /><path d="M175 160 q35 28 70 0 M330 125 q45 32 90 0" fill="none" stroke={NEGRO} strokeWidth="9" strokeLinecap="round" /></Svg></Capa>
-    <svg width={1080} height={1920} style={{position: 'absolute', opacity: e > 0.6 ? 1 : 0}}>{Array.from({length: 26}, (_, i) => { const x = 150 + ((i * 197) % 780), v = 1500 + (i % 5) * 160, y = 440 + ((q * v + i * 331) % 1300); return <g key={i} opacity={interpolate(y, [440, 520, 1500, 1680], [0, 1, 1, 0], lim)}><path d={`M${x} ${y} l-9 62`} stroke={NEGRO} strokeWidth="15" strokeLinecap="round" opacity=".55" /><path d={`M${x} ${y} l-9 62`} stroke={BLANCO} strokeWidth="8" strokeLinecap="round" /></g>; })}</svg></>; };
+const Lluvia = ({desde, hasta}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || t > hasta) return null; const e = muelle(q, fps, {damping: 14}), s = interpolate(t, [hasta - 0.2, hasta], [1, 0], lim);
+  return <><svg width={1080} height={1920} style={{position: 'absolute', opacity: s}}>{Array.from({length: 46}, (_, i) => { const l = 50 + (i % 4) * 26, x = (i * 197) % 1080, v = 1700 + (i % 5) * 220, y = 260 + ((q * v + i * 331) % 1800); return <path key={i} d={`M${x} ${y} l${-l * 0.14} ${l}`} stroke="#fff" strokeWidth={2.5 + (i % 3)} strokeLinecap="round" opacity={(0.35 + (i % 3) * 0.2) * interpolate(q, [0, 0.25], [0, 1], lim)} />; })}</svg>
+    <div style={{position: 'absolute', left: 540, top: 250, transform: `translate(-50%,-50%) translateY(${Math.sin(t * 2.4) * 8}px) scale(${e * (0.85 + 0.15 * s)})`}}><Vidrio tono="rgba(17,17,17,.26)" radio={90} estilo={{position: 'relative', padding: '14px 56px 18px 40px', display: 'flex', alignItems: 'center', gap: 26, whiteSpace: 'nowrap'}}><Icono nombre="lluvia" px={150} color="#fff" /><div style={{fontFamily: MANO, fontSize: 104, color: '#fff'}}>il va pleuvoir</div></Vidrio></div></>; };
 
-const Cartel = ({desde, dur}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || q > dur) return null; const e = muelle(q, fps, {damping: 12, stiffness: 240}), s = interpolate(q, [dur - 0.18, dur], [0, 1], lim);
-  return <><AbsoluteFill style={{background: 'rgba(17,17,17,.38)', opacity: Math.min(1, q * 8) * (1 - s)}} /><div style={{position: 'absolute', left: 190, top: 300, transform: `translateY(${s * -1700}px) rotate(${-5 + (1 - e) * 22}deg) scale(${1.7 - 0.7 * e})`, opacity: Math.min(1, q * 12)}}>
-    <div style={{width: 700, background: ARENA, padding: '34px 44px 40px', boxSizing: 'border-box', textAlign: 'center', boxShadow: '0 26px 60px rgba(0,0,0,.45)', fontFamily: MANO, color: NEGRO}}><div style={{fontSize: 150, lineHeight: 0.95}}>recherché</div>
-      <Img src={staticFile('durian.jpg')} style={{width: 612, height: 520, objectFit: 'cover', border: `8px solid ${NEGRO}`, boxSizing: 'border-box'}} /><div style={{fontSize: 92, lineHeight: 1.1, marginTop: 12}}>le durian</div><div style={{fontSize: 56, lineHeight: 1}}>signe particulier : il pue</div></div>
-    <div style={{position: 'absolute', left: 250, top: -34, width: 200, height: 66, background: 'rgba(232,197,71,.88)', transform: 'rotate(3deg)'}} /></div></>; };
+const Cartel = ({desde, dur}) => { const {t, fps} = usar(); const q = t - desde; if (q < 0 || q > dur) return null; const e = muelle(q, fps, {damping: 14, stiffness: 220}), s = interpolate(q, [dur - 0.16, dur], [0, 1], lim);
+  return <div style={{position: 'absolute', left: 160, top: 190, transform: `translateY(${s * -1500 + (1 - e) * 500}px) rotate(${-3 + (1 - e) * 10}deg) scale(${0.8 + 0.2 * e})`}}>
+    <Vidrio tono="rgba(17,17,17,.26)" radio={76} estilo={{position: 'relative', width: 760, padding: '26px 30px 34px', textAlign: 'center', fontFamily: MANO, color: '#fff'}}><div style={{fontSize: 150, lineHeight: 1}}>recherché</div>
+      <div style={{margin: '14px 0 16px', height: 600, borderRadius: 50, overflow: 'hidden', position: 'relative'}}><Sequence from={Math.round(desde * fps)} layout="none"><OffthreadVideo muted src={staticFile('durian.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence><div style={{position: 'absolute', inset: 0, borderRadius: 50, boxShadow: 'inset 0 0 0 2px rgba(255,255,255,.35)'}} /></div>
+      <div style={{fontSize: 96, lineHeight: 1, color: SOL}}>le durian</div><div style={{fontSize: 54, lineHeight: 1.2}}>signe particulier : il pue</div></Vidrio></div>; };
+
+// frase en una tarjeta de cristal
+const Frase = ({desde, hasta, y, lineas, px = 84, color = '#fff', giro = 0}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; const e = muelle(t - desde, fps, {damping: 14}), s = interpolate(t, [hasta - 0.15, hasta], [1, 0], lim);
+  return <div style={{position: 'absolute', left: 540, top: y, transform: `translate(-50%,-50%) translateY(${(1 - e) * 50}px) rotate(${giro}deg) scale(${(0.82 + 0.18 * e) * (0.9 + 0.1 * s)})`}}><Vidrio tono="rgba(17,17,17,.26)" radio={60} estilo={{position: 'relative', padding: '18px 50px 26px', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: MANO, fontSize: px, lineHeight: 1.02, color}}>{lineas.map((l, i) => <div key={i}>{l}</div>)}</Vidrio></div>; };
 
 const Nota = ({desde, hasta, x, y, texto, px = 92, giro = -4, color = BLANCO, flecha, k = 5}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; const q = t - desde, s = interpolate(t, [hasta - 0.15, hasta], [1, 0], lim);
   return <>{flecha && <svg width={1080} height={1920} style={{position: 'absolute', opacity: s}}><Trazo d={flecha[0]} p={interpolate(q, [0.15, 0.45], [0, 1], lim)} g={11} color={SOL} /><Trazo d={flecha[1]} p={interpolate(q, [0.42, 0.55], [0, 1], lim)} g={11} color={SOL} /></svg>}
@@ -66,26 +75,30 @@ const Nota = ({desde, hasta, x, y, texto, px = 92, giro = -4, color = BLANCO, fl
 const Tut = ({desde, hasta}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; return <>{[[300, 520, 0, 150, -12], [760, 690, 0.16, 190, 8], [380, 900, 0.34, 170, -6], [770, 1080, 0.5, 130, 12], [560, 330, 0.62, 210, 4]].map(([x, y, r, px, g], i) => { const q = t - desde - r; if (q < 0) return null;
     return <Capa key={i} x={x + Math.sin(t * 70 + i) * 7} y={y} giro={g} k={i} e={muelle(q, fps, {damping: 8, stiffness: 300})}><div style={{fontFamily: MANO, fontSize: px, color: i % 2 ? SOL : BLANCO, ...contorno(20)}}>tuuut</div></Capa>; })}</>; };
 const Pegatina = ({desde, hasta, x, y, giro, k, children}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; const e = muelle(t - desde, fps) * interpolate(t, [hasta - 0.14, hasta], [1, 0], lim);
-  return <Capa x={x} y={y} giro={giro + (1 - e) * 60} e={e * 1.25} k={k}><div style={{filter: 'drop-shadow(0 0 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.35))'}}>{children}</div></Capa>; };
+  return <Capa x={x} y={y} giro={giro + (1 - e) * 24} e={e} k={k}><Casilla>{children}</Casilla></Capa>; };
 
 export const Vlog = ({planos, audio}) => { const {t, fps} = usar(); const P = Object.fromEntries(planos.map((x) => [x.id, x])), en = (id, r) => P[id] ? P[id].t + r : 1e9;
   // cambios de lugar: barrido rapido de camara (5 fotogramas a cada lado)
-  let v = 0; for (const id of ['moto1', 'servie', 'super', 'trafic', 'grab', 'kway']) if (P[id]) { const q = (t - P[id].t) * 30; if (Math.abs(q) < 5) v = Math.max(v, 1 - Math.abs(q) / 5) * 1; if (Math.abs(q) < 5) v = (q < 0 ? 1 : -1) * Math.abs(v); }
+  let v = 0; for (const id of ['moto1', 'servie', 'super', 'trafic', 'grab', 'kway', 'saca', 'casa']) if (P[id]) { const q = (t - P[id].t) * 30; if (Math.abs(q) < 5) v = Math.max(v, 1 - Math.abs(q) / 5) * 1; if (Math.abs(q) < 5) v = (q < 0 ? 1 : -1) * Math.abs(v); }
   const a = Math.abs(v), m = P.pluie ? muelle(t - en('pluie', 1.15), fps, {damping: 14}) * interpolate(t, [en('super', -0.3), en('super', -0.12)], [1, 0], lim) : 0, sacude = P.klaxon && t > en('klaxon', 1.5) && t < en('klaxon', 2.5) ? 1 : 0;
-  return <AbsoluteFill style={{background: m > 0 ? SELVA : NEGRO}}>
+  return <AbsoluteFill style={{background: NEGRO}}>
     <svg width="0" height="0" style={{position: 'absolute'}}><filter id="barrido" x="-20%" width="140%"><feGaussianBlur stdDeviation={`${a * 70} 0`} /></filter></svg>
-    <OffthreadVideo muted src={staticFile('base.mp4')} style={{position: 'absolute', width: 1080, height: 1920, borderRadius: m * 60, boxShadow: m > 0 ? `0 0 0 ${m * 14}px ${BLANCO}, 0 30px 70px rgba(0,0,0,.45)` : 'none', transform: m > 0 ? `translateY(${m * 110}px) rotate(${m * -2}deg) scale(${1 - m * 0.2})` : a ? `translateX(${-v * 90}px) scale(${1 + a * 0.22})` : sacude ? `translate(${Math.sin(t * 90) * 9}px,${Math.cos(t * 77) * 7}px) scale(1.03)` : 'none', filter: a ? 'url(#barrido)' : 'none'}} />
-    <Pegatina desde={en('cafe', 0.34)} hasta={en('dire', 0)} x={205} y={560} giro={-10} k={1}><div style={{position: 'absolute', left: 32, top: -86}}><Vapor t={t} /></div><Taza /></Pegatina>
-    <Pegatina desde={en('cafe', 1.24)} hasta={en('dire', 0)} x={885} y={600} giro={12} k={2}><Lata /></Pegatina>
-    <Lluvia desde={en('pluie', 1.2)} hasta={en('super', -0.12)} />
-    <Chip desde={en('moto1', 0.12)} dur={1.95} hora="16h06" lugar="en route !" y={1400} />
-    <Chip desde={en('super', 0.12)} dur={1.6} hora="16h22" lugar="le supermarché" />
+    {m > 0 && <OffthreadVideo muted src={staticFile('base.mp4')} style={{position: 'absolute', width: 1080, height: 1920, transform: 'scale(1.25)', filter: 'blur(34px) brightness(.62)'}} />}
+    <OffthreadVideo muted src={staticFile('base.mp4')} style={{position: 'absolute', width: 1080, height: 1920, borderRadius: m * 60, boxShadow: m > 0 ? `0 0 0 ${m * 3}px rgba(255,255,255,.7), 0 30px 70px rgba(0,0,0,.45)` : 'none', transform: m > 0 ? `translateY(${m * 110}px) rotate(${m * -1.5}deg) scale(${1 - m * 0.19})` : a ? `translateX(${-v * 90}px) scale(${1 + a * 0.22})` : sacude ? `translate(${Math.sin(t * 90) * 9}px,${Math.cos(t * 77) * 7}px) scale(1.03)` : 'none', filter: a ? 'url(#barrido)' : 'none'}} />
+    <Pegatina desde={en('cafe', 0.34)} hasta={en('dire', 0)} x={180} y={420} giro={-6} k={1}><Taza t={t} /></Pegatina>
+    <Pegatina desde={en('cafe', 1.24)} hasta={en('dire', 0)} x={900} y={420} giro={6} k={2}><Lata t={t} /></Pegatina>
+    <Lluvia desde={en('pluie', 1.2)} hasta={en('super', -0.1)} />
+    <Chip desde={en('moto1', 0.1)} dur={2.05} hora="16h06" lugar="en route !" icono="scooter" y={1420} />
+    <Chip desde={en('super', 0.1)} dur={1.65} hora="16h22" lugar="le supermarché" icono="caddie" y={330} />
     <Cartel desde={en('cherche', 2.3)} dur={1.16} />
-    <Nota desde={en('trouve', 0.12)} hasta={en('sent', 0)} x={540} y={380} texto="trouvé !" px={230} color={SOL} />
-    <Nota desde={en('sent', 0.15)} hasta={en('trafic', -0.1)} x={560} y={330} texto={'il les sent un par un'} px={112} flecha={['M860 400 Q960 470 850 590', 'M905 560 L848 592 L842 528']} />
-    <Nota desde={en('sent', 1.35)} hasta={en('trafic', -0.1)} x={540} y={1330} texto={'celui qui pue le plus,\nc\'est le bon'} px={112} color={SOL} giro={-3} k={7} />
+    <Nota desde={en('trouve', 0.1)} hasta={en('sent', 0)} x={540} y={400} texto="trouvé !" px={270} color={SOL} />
+    <Frase desde={en('sent', 0.12)} hasta={en('saca', -0.02)} y={330} lineas={['il les sent un par un']} />
+    <Frase desde={en('sent', 1.35)} hasta={en('saca', -0.02)} y={1400} lineas={['celui qui pue le plus,', "c'est le bon"]} giro={-2} />
+    <Frase desde={en('saca', 0.1)} hasta={en('huele', 0)} y={330} lineas={['le voilà']} px={150} />
     <Tut desde={en('klaxon', 1.5)} hasta={en('klaxon', 2.6)} />
-    <Pegatina desde={en('kway', 1.5)} hasta={en('besoin', 0)} x={880} y={400} giro={10} k={3}><KWay /></Pegatina>
+    <Pegatina desde={en('kway', 1.5)} hasta={en('besoin', 0)} x={910} y={250} giro={6} k={3}><KWay /></Pegatina>
+    <Chip desde={en('casa', 0.1)} dur={1.5} hora="17h02" lugar="à la maison" icono="casa" y={300} />
+    <Nota desde={en('fin', 0.9)} hasta={1e9} x={540} y={270} texto="bon… on goûte ?" px={150} k={6} />
     <Gancho d={P.gancho ? P.gancho.d : 0} />
     {P.foto && <Foto p={P.foto} />}
     <Subs planos={planos} />

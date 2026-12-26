@@ -1,6 +1,7 @@
 import React from 'react';
 // Iconos propios, dibujados a línea (24x24)
 const T = {
+  casa: <path d="M3 11.500L12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/>,
   visa: <><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 5.4-1.6 6 0M14 10h4M14 13.5h4"/></>,
   pasaporte: <><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.6"/><path d="M8.4 10h7.2M12 6.4c-2 2.2-2 5 0 7.2 2-2.2 2-5 0-7.2M9 17.5h6"/></>,
   moneda: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.2"/><path d="M12 8.6v6.8M9.8 10.4h3.2a1.4 1.4 0 0 1 0 2.8h-2"/></>,

@@ -17,4 +17,5 @@ k,l,st,_=cv2.connectedComponentsWithStats((m>.3).astype(np.uint8)); m=m*cv2.dila
 a=(m>.4).astype(np.uint8)*255
 b=cv2.GaussianBlur(cv2.dilate(a,cv2.getStructuringElement(2,(61,61))),(0,0),6); b=((b.astype(np.float32)-110)/35).clip(0,1)
 c=np.dstack([im*m[...,None]+np.float32([236,241,244])*(1-m[...,None]),np.maximum(b,m)*255]).astype(np.uint8)
+cv2.imwrite('pub/sherine_limpia.png',cv2.resize(np.dstack([im,(m*255).astype(np.uint8)]),(1000,1440),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_PNG_COMPRESSION,1])
 cv2.imwrite('pub/sherine.png',cv2.resize(c,(1000,1440),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_PNG_COMPRESSION,1])

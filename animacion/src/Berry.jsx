@@ -27,12 +27,12 @@ const CRISTAL = {'--tinta': '#fff', '--verde': '#fff', '--celda': 'rgba(255,255,
 const lente = (w, alto, radio) => { const b = Math.min(46, alto * 0.22);
   return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${alto}"><defs><linearGradient id="x"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#0f0"/><stop offset="1" stop-color="#000"/></linearGradient><filter id="d" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${b * 0.42}"/></filter></defs><rect width="${w}" height="${alto}" fill="#000"/><rect width="${w}" height="${alto}" fill="url(#x)"/><rect width="${w}" height="${alto}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${b * 0.6}" y="${b * 0.6}" width="${w - b * 1.2}" height="${alto - b * 1.2}" rx="${Math.max(4, radio - b * 0.5)}" fill="rgb(128,128,0)" filter="url(#d)"/></svg>`); };
 let nLente = 0;
-const Vidrio = ({radio = 44, estilo, children, desenfoque = 5}) => {
+export const Vidrio = ({radio = 44, estilo, children, desenfoque = 5, tono}) => {
   const ref = useRef(null), [id] = useState(() => `lente${nLente++}`), [m, pon] = useState(null), [espera] = useState(() => delayRender('lente'));
   useLayoutEffect(() => { const w = ref.current.offsetWidth, alto = ref.current.offsetHeight, src = lente(w, alto, radio), im = new Image();
     im.onload = () => { pon({w, alto, src}); requestAnimationFrame(() => continueRender(espera)); }; im.onerror = () => continueRender(espera); im.src = src; }, []);
   const filtro = `${m ? `url(#${id}) ` : ''}blur(${desenfoque}px) saturate(1.25) brightness(.97)`;
-  return <div ref={ref} style={{...CRISTAL, color: 'var(--tinta)', borderRadius: radio, boxSizing: 'border-box', ...estilo, background: 'linear-gradient(155deg, rgba(255,255,255,.3), rgba(255,255,255,.05) 40%, rgba(255,255,255,.16))', backdropFilter: filtro,
+  return <div ref={ref} style={{...CRISTAL, color: 'var(--tinta)', borderRadius: radio, boxSizing: 'border-box', ...estilo, background: `linear-gradient(155deg, rgba(255,255,255,.3), rgba(255,255,255,.05) 40%, rgba(255,255,255,.16))${tono ? `, linear-gradient(${tono},${tono})` : ''}`, backdropFilter: filtro,
     boxShadow: '0 24px 60px rgba(10,8,4,.34), 0 2px 8px rgba(10,8,4,.18), inset 0 0 34px rgba(255,255,255,.14), inset 0 -14px 30px rgba(255,255,255,.07)', textShadow: '0 1px 12px rgba(0,0,0,.5)'}}>
     {m && <svg width="0" height="0" style={{position: 'absolute'}}><filter id={id} x="0" y="0" width={m.w} height={m.alto} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
       <feImage href={m.src} x="0" y="0" width={m.w} height={m.alto} preserveAspectRatio="none" result="mapa" /><feDisplacementMap in="SourceGraphic" in2="mapa" scale="130" xChannelSelector="R" yChannelSelector="G" /></filter></svg>}

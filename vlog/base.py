@@ -5,7 +5,7 @@ M=json.load(open(sys.argv[1]));W=int(sys.argv[3]);H=W*16//9;FPS=M["fps"];SRC=M["
 def n_de(s): return round((s["dur"] if "foto" in s else (s["out"]-s["in"])/s.get("vel",1))*FPS)
 def hacer(s):
     out=f"seg/{s['id']}.mp4"; N=n_de(s)
-    clave=json.dumps([{k:x for k,x in s.items() if k!="pal"},W,FPS,SRC]); cf=out+".json"
+    clave=json.dumps([{k:x for k,x in s.items() if k not in("pal","aud","db")},W,FPS,SRC]); cf=out+".json"
     if os.path.exists(cf) and open(cf).read()==clave: return out
     if "foto" in s: s=dict(s,**{"in":s["foto"],"out":s["foto"]+.05,"w":[1215,1215],"cara":1})
     v=s.get("vel",1); u=[None]
@@ -41,8 +41,8 @@ for s in S:
     if "foto" not in s:
         v=s.get("vel",1); f=(f"atempo={v}," if v!=1 else "")
         f+=("highpass=f=90,afftdn=nr=8:nf=-30,acompressor=threshold=-22dB:ratio=3:attack=5:release=80" if s["voz"] else "highpass=f=120")
-        x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-ss",str(s["in"]),"-t",str(s["out"]-s["in"]+.1),"-i",f"raw/{s['src']}.mp4","-map","0:a:0","-af",f,"-ac","2","-ar",str(R),"-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2)[:n].copy()
-        r=20*np.log10(np.sqrt((x**2).mean())+1e-9); x*=10**(((-19 if s["voz"] else -30)-r)/20)
+        x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-ss",str(s.get("aud",s["in"])),"-t",str(s["out"]-s["in"]+.1),"-i",f"raw/{s['src']}.mp4","-map","0:a:0","-af",f,"-ac","2","-ar",str(R),"-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2)[:n].copy()
+        r=20*np.log10(np.sqrt((x**2).mean())+1e-9); x*=10**(((-19 if s["voz"] else s.get("db",-30))-r)/20)
         k=int(.012*R); x[:k]*=np.linspace(0,1,k)[:,None]; x[-k:]*=np.linspace(1,0,k)[:,None]
         mix[pos:pos+len(x)]+=x
     pos+=n
