@@ -19,7 +19,7 @@ if (fotos) {
   }
 } else {
   let ult = -1;
-  await renderMedia({...comun, composition, codec: 'h264', scale: inputProps.escala || 1, frameRange: process.env.TRAMO ? process.env.TRAMO.split('-').map(Number) : null, crf: inputProps.escala > 1 ? 18 : 17, muted: true, outputLocation: salida, concurrency: Number(process.env.HILOS || 4), imageFormat: 'jpeg', jpegQuality: inputProps.escala > 1 ? 95 : 92,
+  await renderMedia({...comun, composition, codec: 'h264', scale: Number(process.env.ESCALA || inputProps.escala || 1), frameRange: process.env.TRAMO ? process.env.TRAMO.split('-').map(Number) : null, colorSpace: 'bt709', crf: inputProps.escala > 1 ? 14 : 17, muted: true, outputLocation: salida, concurrency: Number(process.env.HILOS || 4), imageFormat: 'jpeg', jpegQuality: inputProps.escala > 1 ? 98 : 92,
     onProgress: ({progress}) => { const p = Math.floor(progress * 10); if (p > ult) { ult = p; console.log(`${p * 10}%`); } }});
 }
 console.log('OK');
