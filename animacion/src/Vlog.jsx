@@ -77,14 +77,16 @@ const Tut = ({desde, hasta}) => { const {t, fps} = usar(); if (t < desde || t > 
 const Pegatina = ({desde, hasta, x, y, giro, k, children}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; const e = muelle(t - desde, fps) * interpolate(t, [hasta - 0.14, hasta], [1, 0], lim);
   return <Capa x={x} y={y} giro={giro + (1 - e) * 24} e={e} k={k}><Casilla>{children}</Casilla></Capa>; };
 
-export const Vlog = ({planos, audio}) => { const {t, fps} = usar(); const P = Object.fromEntries(planos.map((x) => [x.id, x])), en = (id, r) => P[id] ? P[id].t + r : 1e9;
+// limpio: solo cortes, zooms y barridos, sin nada escrito ni encima (para el color)
+export const Vlog = ({planos, limpio, base = 'base.mp4'}) => { const {t, fps} = usar(); const P = Object.fromEntries(planos.map((x) => [x.id, x])), en = (id, r) => P[id] ? P[id].t + r : 1e9;
   // cambios de lugar: barrido rapido de camara (5 fotogramas a cada lado)
-  let v = 0; for (const id of ['moto1', 'servie', 'super', 'trafic', 'grab', 'kway', 'saca', 'casa']) if (P[id]) { const q = (t - P[id].t) * 30; if (Math.abs(q) < 5) v = Math.max(v, 1 - Math.abs(q) / 5) * 1; if (Math.abs(q) < 5) v = (q < 0 ? 1 : -1) * Math.abs(v); }
-  const a = Math.abs(v), m = P.pluie ? muelle(t - en('pluie', 1.15), fps, {damping: 14}) * interpolate(t, [en('super', -0.3), en('super', -0.12)], [1, 0], lim) : 0, sacude = P.klaxon && t > en('klaxon', 1.5) && t < en('klaxon', 2.5) ? 1 : 0;
+  let v = 0; for (const id of ['moto1', 'servie', 'super', 'trafic', 'grab', 'kway', 'saca', 'casa', ...(P.saca ? [] : ['huele'])]) if (P[id]) { const q = (t - P[id].t) * 30; if (Math.abs(q) < 5) v = Math.max(v, 1 - Math.abs(q) / 5) * 1; if (Math.abs(q) < 5) v = (q < 0 ? 1 : -1) * Math.abs(v); }
+  const a = Math.abs(v), m = P.pluie && !limpio ? muelle(t - en('pluie', 1.15), fps, {damping: 14}) * interpolate(t, [en('super', -0.3), en('super', -0.12)], [1, 0], lim) : 0, sacude = P.klaxon && !limpio && t > en('klaxon', 1.5) && t < en('klaxon', 2.5) ? 1 : 0;
   return <AbsoluteFill style={{background: NEGRO}}>
     <svg width="0" height="0" style={{position: 'absolute'}}><filter id="barrido" x="-20%" width="140%"><feGaussianBlur stdDeviation={`${a * 70} 0`} /></filter></svg>
-    {m > 0 && <OffthreadVideo muted src={staticFile('base.mp4')} style={{position: 'absolute', width: 1080, height: 1920, transform: 'scale(1.25)', filter: 'blur(34px) brightness(.62)'}} />}
-    <OffthreadVideo muted src={staticFile('base.mp4')} style={{position: 'absolute', width: 1080, height: 1920, borderRadius: m * 60, boxShadow: m > 0 ? `0 0 0 ${m * 3}px rgba(255,255,255,.7), 0 30px 70px rgba(0,0,0,.45)` : 'none', transform: m > 0 ? `translateY(${m * 110}px) rotate(${m * -1.5}deg) scale(${1 - m * 0.19})` : a ? `translateX(${-v * 90}px) scale(${1 + a * 0.22})` : sacude ? `translate(${Math.sin(t * 90) * 9}px,${Math.cos(t * 77) * 7}px) scale(1.03)` : 'none', filter: a ? 'url(#barrido)' : 'none'}} />
+    {m > 0 && <OffthreadVideo muted src={staticFile(base)} style={{position: 'absolute', width: 1080, height: 1920, transform: 'scale(1.25)', filter: 'blur(34px) brightness(.62)'}} />}
+    <OffthreadVideo muted src={staticFile(base)} style={{position: 'absolute', width: 1080, height: 1920, borderRadius: m * 60, boxShadow: m > 0 ? `0 0 0 ${m * 3}px rgba(255,255,255,.7), 0 30px 70px rgba(0,0,0,.45)` : 'none', transform: m > 0 ? `translateY(${m * 110}px) rotate(${m * -1.5}deg) scale(${1 - m * 0.19})` : a ? `translateX(${-v * 90}px) scale(${1 + a * 0.22})` : sacude ? `translate(${Math.sin(t * 90) * 9}px,${Math.cos(t * 77) * 7}px) scale(1.03)` : 'none', filter: a ? 'url(#barrido)' : 'none'}} />
+    {!limpio && <>
     <Pegatina desde={en('cafe', 0.34)} hasta={en('dire', 0)} x={180} y={420} giro={-6} k={1}><Taza t={t} /></Pegatina>
     <Pegatina desde={en('cafe', 1.24)} hasta={en('dire', 0)} x={900} y={420} giro={6} k={2}><Lata t={t} /></Pegatina>
     <Lluvia desde={en('pluie', 1.2)} hasta={en('super', -0.1)} />
@@ -101,5 +103,5 @@ export const Vlog = ({planos, audio}) => { const {t, fps} = usar(); const P = Ob
     <Nota desde={en('fin', 0.9)} hasta={1e9} x={540} y={270} texto="bon… on goûte ?" px={150} k={6} />
     <Gancho d={P.gancho ? P.gancho.d : 0} />
     {P.foto && <Foto p={P.foto} />}
-    <Subs planos={planos} />
+    <Subs planos={planos} /></>}
   </AbsoluteFill>; };
