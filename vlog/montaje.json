@@ -1,0 +1,22 @@
+{"fuente":"raw","fps":30,"planos":[
+{"id":"gancho","src":"0013","in":1.15,"out":2.35,"w":[1215,1080],"cx":0.525,"cy":0.5,"voz":0},
+{"id":"cafe","src":"0001","in":6.28,"out":8.1,"w":[1215,1130],"cara":1,"voz":1,"pal":[[6.32,"j'ai bu"],[6.62,"un café*"],[7.12,"et un"],[7.55,"red bull*"]]},
+{"id":"dire","src":"0001","in":8.1,"out":10.42,"w":[860,820],"cara":1,"voz":1,"pal":[[8.12,"donc autant"],[8.58,"vous dire"],[9.1,"qu'aujourd'hui"],[9.7,"c'est exactement"]]},
+{"id":"journee","src":"0001","in":10.42,"out":12.72,"w":[1150,1060],"cara":1,"voz":1,"pal":[[10.42,"le genre"],[10.62,"de journée"],[10.98,"où j'ai besoin"],[11.68,"de sensations fortes*"]]},
+{"id":"fruit","src":"0001","in":12.72,"out":16.72,"w":[900,700],"cara":1,"voz":1,"pal":[[12.78,"donc quoi"],[13.15,"de mieux"],[13.55,"que d'aller goûter"],[14.5,"le fruit"],[14.92,"qui pue*"],[15.34,"le plus"],[15.9,"au monde"]]},
+{"id":"foto","src":"0001","foto":17.2,"dur":1.1},
+{"id":"moto1","src":"0006","in":9.7,"out":11.5,"vel":1.5,"w":[1215,1215],"cara":1,"voz":0},
+{"id":"moto2","src":"0007","in":4.3,"out":6.0,"vel":1.5,"w":[1215,1100],"cara":1,"voz":0},
+{"id":"servie","src":"0010","in":1.62,"out":4.86,"w":[1215,1130],"cara":1,"voz":1,"pal":[[1.66,"la vérité"],[2.22,"c'est que"],[2.46,"niveau"],[2.78,"sensations fortes"],[3.58,"je pense que"],[4.2,"je vais"],[4.36,"être servie*"]]},
+{"id":"pluie","src":"0010","in":4.86,"out":9.62,"w":[1020,960],"cara":1,"voz":1,"pal":[[4.9,"parce que"],[5.0,"j'ai l'impression"],[5.52,"que je vais"],[5.88,"me prendre"],[6.1,"une rafale*"],[7.62,"sur la gueule"],[8.5,"et j'espère"],[9.06,"que non"]]},
+{"id":"super","src":"0011","in":0.9,"out":4.5,"vel":2.0,"w":[1215,1215],"cx":0.6,"cx2":0.5,"cy":0.5,"voz":0},
+{"id":"cherche","src":"0012","in":0.0,"out":3.46,"w":[1215,1150],"cara":1,"voz":1,"pal":[[0.05,"ok"],[0.92,"on est en train"],[1.4,"du coup"],[1.84,"de chercher"],[2.4,"le fruit"],[2.94,"en question*"]]},
+{"id":"espere","src":"0012","in":4.06,"out":6.12,"w":[1000,940],"cara":1,"voz":1,"pal":[[4.12,"j'espère"],[4.78,"que je suis pas"],[5.26,"venue ici"],[5.66,"pour rien*"]]},
+{"id":"trouve","src":"0013","in":0.0,"out":1.15,"w":[1215,1000],"cx":0.46,"cy":0.55,"voz":0},
+{"id":"sent","src":"0015","in":4.6,"out":8.6,"vel":1.25,"w":[1100,800],"cx":0.52,"cy":0.3,"voz":0},
+{"id":"trafic","src":"0018","in":0.0,"out":4.44,"w":[1215,1215],"cx":0.27,"cx2":0.42,"cy":0.5,"voz":1,"pal":[[0.05,"les gens"],[0.4,"ils disent"],[0.72,"que bali"],[1.34,"c'est genre"],[2.22,"hyper pas stressant*"],[3.12,"et tout"],[3.6,"mais la vérité"]]},
+{"id":"klaxon","src":"0018","in":4.44,"out":7.86,"w":[1000,820],"cx":0.42,"cy":0.55,"voz":1,"pal":[[4.48,"tout ce trafic"],[5.5,"et tous"],[5.98,"les klaxons*"],[6.54,"et tout"],[6.96,"me pètent"],[7.5,"la tête"]]},
+{"id":"grab","src":"0020","in":0.0,"out":1.8,"vel":1.6,"w":[1215,1215],"cx":0.35,"cx2":0.5,"cy":0.5,"voz":0},
+{"id":"kway","src":"0024","in":0.68,"out":4.6,"w":[1215,1120],"cara":1,"voz":1,"pal":[[0.72,"la vérité"],[1.3,"c'est que"],[1.44,"j'aurais dû"],[1.78,"m'acheter"],[2.18,"le k-way*"],[2.88,"en plastique"],[3.62,"là, hyper flow"]]},
+{"id":"besoin","src":"0024","in":4.6,"out":6.27,"w":[880,800],"cara":1,"voz":1,"pal":[[4.66,"parce que"],[5.14,"j'en aurais"],[5.46,"bien besoin"]]}
+]}
