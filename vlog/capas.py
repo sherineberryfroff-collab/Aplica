@@ -10,22 +10,21 @@ def capa(tipo,s=None,g=.35,**k):
     C.append(dict(tipo=tipo,**k))
     if s: F.append([k.get("desde",k.get("ini",0)),s,g])
 # titulo: linea pequena, caligrafia, serif, abajo?
-TIT={"FR-principal":("berryvlog","le fruit","qui pue",1),"FR-prueba-1-ca-se-mange":("berryvlog","ça se","mange ?",0),"FR-prueba-2-l-odeur":("berryvlog","l'odeur","du durian",0),"FR-prueba-3-bali-chill":("berryvlog","Bali","pas si chill",0),
-"ES-principal":("berryvlog","la fruta","que apesta",1),"ES-prueba-1-no-se-come":("berryvlog","esto","no se come",0),"ES-prueba-2-apesta":("berryvlog","¿a qué huele","un durian?",0),"ES-prueba-3-bali-chill":("berryvlog","Bali","no es tan chill",0)}[N]
 FT=min(2.2,max(1.8,S[0]["d"]))
-if TIT[3]: capa("titulo",lineas=TIT[:3],y=1160,fin=FT,baja=1)
-else:
-    k_=P[S[0]["id"]]["src"] in("0018","0019");capa("titulosticker",lineas=TIT[:3],y=520 if k_ else 1262,fin=FT,img="n_gato_gafas" if k_ else "durian_medio",alto=235 if k_ else 175,olor=not k_)
+EST=lambda x,y,px,giro=0,img="n_estrella_g":dict(x=x,y=y,px=px,giro=giro,img=img)
+n_=N.split("-")[2] if "prueba" in N else "0"
+if n_=="0": capa("cuentas",renglones=[[fr("LE FRUIT","LA FRUTA"),500,985],[fr("QUI PUE","QUE APESTA"),fr(560,520),1115]],firma="berryvlog",y=1250,fin=FT,d=fr(116,100),piezas=[EST(165,850,250,-12,"durian_medio2"),EST(925,905,120,14),EST(150,1235,86,-10,"n_estrella_p")])
+elif n_=="1": capa("nota",titulo=fr("ça se mange ?","esto no se come"),app=fr("Notes","Notas"),px=fr(100,88),y=1335,fin=FT,globo="berryvlog",dichos=[[round(a(q["id"],t),3),x.replace("*","")] for q in S[:2] for t,x in P[q["id"]].get("pal_es" if ES else "pal_fr",[])],objeto=dict(img="durian_medio",x=715,y=235,alto=215,giro=12),piezas=[EST(-6,0,84,-14)])
+elif n_=="2": capa("ventana",palabra=fr("l'odeur","¿a qué huele"),etiqueta=fr("du durian","un durian?"),y=1258,fin=FT,px=fr(162,100),cursor=dict(x=606,y=140,px=92),piezas=[EST(690,14,150,12,"n_estrella_cromo"),EST(12,190,84,-12,"n_estrella_p")])
+else: capa("fuentes",grande="Bali",encima=fr("pas si chill","no tan chill"),firma="berryvlog",y=430,fin=FT,objeto=dict(img="n_gato_gafas",x=790,y=78,alto=205,giro=7),piezas=[EST(40,215,100,-12)])
 def pega(img,d,h,x,y,alto,giro=0,k=1,s="pop",g=.3,**m): capa("objeto",s,g,img=f"rec/{img}.png",desde=d,hasta=h,x=x,y=y,alto=alto,giro=giro,k=k,**m)
 i=hay("cafe","e_cafe")
 if i:
     c,r=(6.62,7.55) if i=="cafe" else (3.78,4.6)
-    pega("suero_cafe",a(i,c)-.1,fin(i)+.6,200,185,590,s="swish",anima="cuelga");pega("suero_redbull",a(i,r)-.1,fin(i)+.6,850,185,590,k=2,s="swish",anima="cuelga");pega("gatob_redbull",a(i,r)+.12,fin(i)+.6,800,940,330,giro=5)
+    pega("suero_cafe",a(i,c)-.1,fin(i)+.6,200,185,590,s="swish",anima="cuelga");pega("suero_redbull",a(i,r)-.1,fin(i)+.6,850,185,590,k=2,s="swish",anima="cuelga");pega("gatob_redbull",max(a(i,r)+.12,FT if n_=="0" else 0),fin(i)+.6,800,940,330,giro=5)
 PZ=lambda img,x,y,alto,giro=0:dict(img="n_"+img,x=x,y=y,alto=alto,giro=giro)   # pinza que sujeta una tarjeta (x en %, y en px desde su borde de arriba)
 dibuja=lambda d,h,*l:capa("garabatos",desde=d,hasta=h,lista=[dict(tipo=t,x=x,y=y,px=px,**m) for t,x,y,px,m in l])
-ft=TIT[3] and min(2.2,max(1.8,S[0]["d"]))
-if ft:   # portada: medio durian, olor y brillos
-    capa("objeto",img="rec/durian_medio.png",desde=-1,hasta=ft,x=215,y=985,alto=270,giro=-10,k=1);dibuja(0,ft,("olor",215,790,110,{}),("brillo",960,1290,64,{}),("brillo",110,1265,54,{}),("estrella",905,1040,58,dict(giro=12)))
+if n_=="0": dibuja(0,FT,("olor",165,680,100,{}))
 i=next((s["id"] for s in S for _,x in P[s["id"]].get("pal_es" if ES else "pal_fr",[]) if x.lower().rstrip("*") in("de sensations fortes","sensaciones fuertes","de sensaciones fuertes")),None)
 if i:
     d=next(a(i,t) for t,x in P[i]["pal_es" if ES else "pal_fr"] if "fortes" in x or "fuertes" in x);h=min(fin(i),d+1.3);pega("n_fuego",d,h,215,1200,230,giro=-8);pega("n_fuego",d+.1,h,865,1200,230,giro=8,k=3,s=None)

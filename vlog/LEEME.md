@@ -40,3 +40,4 @@ Orden: `FX=fx30 montar.py` -> `cabezas.py VIDEO` (coronillas en la cocina) -> `t
 - Título de apertura de las pruebas: sticker troquelado (`titulosticker` en `capas.py`, `TituloSticker` en `Vlog.jsx`), nunca nota de papel (Sherine, 27/12/2026). Sin tapar la boca: y=520 si abre con tráfico, y=1262 si abre en la cocina; se va a los 2 s.
 - En `vlog.json` el `*` que destaca una palabra va siempre al final de la línea.
 - Final 4K 60: `cuatrok.py VIDEO` (antes, una vez, `colorear.py 2160_60` y `fx.py 2160 60`). Se puede reanudar.
+- Aperturas nuevas (27/12/2026, pendientes de su OK; sustituyen al sticker): `cuentas` (principal), `nota` (prueba 1, los subtítulos se escriben dentro), `ventana` (prueba 2), `fuentes` (prueba 3). Se eligen en `capas.py`; componentes en `Vlog.jsx`. Las cuentas no tienen acentos. Copiar las fuentes nuevas de `marca/fuentes` y `cuenta_00..25.png` a `pub/`.

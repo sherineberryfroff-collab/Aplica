@@ -5,7 +5,8 @@ import {Vidrio} from './Berry.jsx';
 import {Icono} from './iconos.jsx';
 const POP = 'Poppins V', BLANCO = '#F4F1EC', NEGRO = '#111111', BUTTER = '#F8E7A6', PASTEL = '#CFE3B4', ACENTO = 'var(--acento)', SELVA = '#4A5A3C';
 const espera = delayRender('fuentes');
-Promise.all([[POP, 'Poppins-Bold.ttf'], ['Pinyon V', 'Pinyon.woff2'], ['Playfair V', 'Playfair-Bold.woff2'], ['Playfair VI', 'Playfair-BoldItalic.woff2']].map(([n, f]) => new FontFace(n, `url(${staticFile(f)})`).load()))
+Promise.all([[POP, 'Poppins-Bold.ttf'], ['Pinyon V', 'Pinyon.woff2'], ['Playfair V', 'Playfair-Bold.woff2'], ['Playfair VI', 'Playfair-BoldItalic.woff2'],
+  ['Bodoni V', 'BodoniModa-MediumItalic.woff2'], ['Spartan V', 'LeagueSpartan-ExtraBold.woff2'], ['Yellowtail V', 'Yellowtail.woff2'], ['Tight V', 'InterTight-SemiBold.woff2'], ['Tight VI', 'InterTight-MediumItalic.woff2']].map(([n, f]) => new FontFace(n, `url(${staticFile(f)})`).load()))
   .then((l) => { l.forEach((x) => document.fonts.add(x)); continueRender(espera); });
 const lim = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 const usar = () => { const f = useCurrentFrame(), {fps} = useVideoConfig(); return {t: f / fps, fps, f}; };
@@ -48,10 +49,10 @@ const Chip = ({desde, dur, hora, lugar, icono, y = 300, e: k = 1, pinza}) => { c
   return <div style={{position: 'absolute', left: 540, top: y, transform: `translate(-50%,-50%) translateY(${(1 - e) * 60}px) scale(${k * (0.8 + 0.2 * e) * (0.9 + 0.1 * s)})`}}><Sujeta pinza={pinza} /><Vidrio tono="rgba(17,17,17,.26)" radio={70} estilo={{position: 'relative', display: 'flex', alignItems: 'center', gap: 30, padding: '20px 54px 24px 40px', whiteSpace: 'nowrap'}}>
     <Icono nombre={icono} px={122} color="#fff" /><div style={{fontFamily: SER, letterSpacing: '-0.04em', color: '#fff'}}><div style={{fontSize: 118, lineHeight: 1}}>{hora}</div><div style={{fontFamily: ITA, letterSpacing: '-0.01em', fontSize: 50, lineHeight: 1.15, color: ACENTO, clipPath: `inset(-20% ${100 - interpolate(q, [0.15, 0.45], [0, 104], lim)}% -20% 0)`}}>{lugar}</div></div></Vidrio></div>; };
 
-const Subs = ({planos, sticker}) => { const {t, fps} = usar(); const p = planos.find((x) => t >= x.t && t < x.t + x.d); if (!p || !p.pal.length) return null;
+const Subs = ({planos, sticker}) => { const {t, fps} = usar(); if (sticker && sticker.dichos && t < sticker.fin) return null; const p = planos.find((x) => t >= x.t && t < x.t + x.d); if (!p || !p.pal.length) return null;
   const i = p.pal.findLastIndex((x) => t >= x[0] - 0.02); if (i < 0) return null; const [ini, tx] = p.pal[i]; if (i === p.pal.length - 1 && t > ini + 1.3) return null;
   const fuerte = tx.endsWith('*'), e = muelle(t - ini + 0.03, fps, {damping: 15, stiffness: 240}), n = planos.slice(0, planos.indexOf(p)).reduce((s, x) => s + x.pal.filter((y) => y[1].endsWith('*')).length, 0) + p.pal.slice(0, i).filter((y) => y[1].endsWith('*')).length;
-  return <div style={{position: 'absolute', left: 40, right: 40, top: sticker && t < sticker.fin && sticker.y > 900 ? 1425 : 1375, textAlign: 'center'}}><div style={{position: 'absolute', left: 0, right: 0, transform: `translateY(-50%) scale(${0.8 + 0.2 * e})`}}>
+  return <div style={{position: 'absolute', left: 40, right: 40, top: sticker && t < sticker.fin && sticker.y > 900 ? 1452 : 1375, textAlign: 'center'}}><div style={{position: 'absolute', left: 0, right: 0, transform: `translateY(-50%) scale(${0.8 + 0.2 * e})`}}>
     {fuerte ? <Destaca texto={tx.replace('*', '')} n={n} /> : <div style={{fontFamily: POP, fontSize: 62, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)'}}>{tx}</div>}</div></div>; };
 
 // titulo de portada: visible desde el fotograma 0
@@ -63,6 +64,40 @@ const TituloSticker = ({lineas: [arriba, medio, abajo], y, fin, img, alto = 230,
       <div style={{position: 'relative'}}><Linea a={medio} b={abajo} px={180} ancho={730} ca="#1c1c1a" cb="#4A5A3C" plano /></div>
       <div style={{position: 'absolute', left: 60, bottom: '96%'}}><Etiqueta px={34} giro={-3}>{arriba}</Etiqueta></div>
       {olor && <div style={{position: 'absolute', right: alto + 10, bottom: '108%', width: 0, height: 0}}><Garabato tipo="olor" x={0} y={-30} px={70} giro={-12} color="#7E9A4E" /></div>}</div></div></>; };
+// aperturas (referencias de Sherine, 27/12/2026): visibles desde el fotograma 0 y se van a los `fin` segundos
+const SOMBRA = '0 2px 4px rgba(0,0,0,.18), 0 22px 44px rgba(0,0,0,.34)';
+const Sale = ({fin, x = 540, y, giro = 0, children}) => { const {t} = usar(); const s = interpolate(t, [fin - 0.2, fin], [0, 1], lim); return <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${giro + 0.5 * Math.sin(t * 2.6)}deg) scale(${1 + 0.02 * t / fin - 0.25 * s * s})`, opacity: 1 - s}}>{children}</div>; };
+const Estrella = ({x, y, px, giro = 0, img = 'n_estrella_g', k = 0}) => { const {t} = usar(); return <Pieza img={img} x={x} y={y} alto={px * (1 + 0.05 * Math.sin(t * 4 + k * 2))} giro={giro + 7 * Math.sin(t * 2.2 + k)} />; };
+const Cursor = ({x, y, px = 90}) => { const {t} = usar(); const d = 7 * Math.sin(t * 2.4); return <svg viewBox="0 0 60 84" style={{position: 'absolute', left: x + d, top: y + d * 0.7, height: px, filter: 'drop-shadow(0 8px 9px rgba(0,0,0,.4))'}}><defs><linearGradient id="cur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#c9c9cb" /></linearGradient></defs><path d="M4 4 L4 64 L18 51 L28 76 L39 71 L29 47 L49 46 Z" fill="url(#cur)" stroke="#55565a" strokeWidth="3" strokeLinejoin="round" /></svg>; };
+// 1 · cuentas de letras. renglones: [[texto, x del centro, y]], sin acentos ni signos
+const Cuentas = ({renglones, firma, y, fin, d = 116, piezas = []}) => { const {t} = usar(); if (t > fin) return null; const s = interpolate(t, [fin - 0.3, fin], [0, 1], lim); let n = 0;
+  return <>{piezas.map((p, i) => <div key={i} style={{opacity: 1 - s}}><Estrella {...p} k={i} /></div>)}
+    {renglones.map(([tx, cx, cy], r) => { const paso = d * 0.95, an = [...tx].reduce((q, c) => q + (c === ' ' ? 0.42 : 1), 0) * paso; let x = cx - an / 2; return [...tx].map((c, i) => { const w = (c === ' ' ? 0.42 : 1) * paso, px = x + w / 2; x += w; if (c === ' ') return null; const k = n++;
+      return <Img key={`${r}${i}`} src={staticFile(`rec/cuenta_${String(c.charCodeAt(0) - 65).padStart(2, '0')}.png`)} style={{position: 'absolute', left: px, top: cy + 9 * Math.sin(k * 2.3) + 4 * Math.sin(t * 3 + k * 0.8), width: d, height: d, transform: `translate(-50%,-50%) translateY(${s * s * (260 + 90 * Math.sin(k * 5))}px) rotate(${8 * Math.sin(k * 3.7) + 3 * Math.sin(t * 2.4 + k) + s * 60 * Math.sin(k * 2)}deg)`, opacity: 1 - s * s, filter: 'drop-shadow(0 9px 10px rgba(0,0,0,.42))'}} />; }); })}
+    <div style={{position: 'absolute', left: 540, top: y, transform: 'translate(-50%,-50%)', opacity: 1 - s, color: '#fff', ...script(112)}}>{firma}</div></>; };
+// 2 · nota del iPhone: lo que ella dice se escribe dentro (los subtítulos no salen mientras dura)
+const Nota = ({titulo, app, y, fin, x = 510, px = 100, dichos = [], globo, objeto, piezas = []}) => { const {t} = usar(); if (t > fin) return null; const T6 = 'Tight V', oro = '#D9A21B', i = dichos.findLastIndex((q) => t >= q[0] - 0.02), [ini, tx] = i < 0 ? [0, ''] : dichos[i], n = Math.ceil(interpolate(t, [ini - 0.02, ini + 0.22], [3, tx.length], lim)), raya = (h) => <span style={{display: 'inline-block', width: 4, height: h, background: '#8a8a8a', borderRadius: 2, verticalAlign: 'middle'}} />;
+  return <Sale fin={fin} x={x} y={y} giro={-1}><div style={{position: 'relative', width: 780, boxSizing: 'border-box', background: '#fff', borderRadius: 30, padding: '24px 40px 30px', boxShadow: SOMBRA, fontFamily: T6, color: '#2a2a2c', letterSpacing: '-0.02em'}}>
+    <div style={{display: 'flex', alignItems: 'center', color: oro, fontSize: 34, lineHeight: 1}}><svg width="18" height="30" viewBox="0 0 18 30" style={{marginRight: 12}}><path d="M15 3 L4 15 L15 27" fill="none" stroke={oro} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>{app}
+      <svg width="98" height="40" viewBox="0 0 98 40" style={{marginLeft: 'auto'}} fill="none" stroke={oro} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M10 15 H4 V36 H30 V15 H24 M17 25 V4 M10 10 L17 3 L24 10" /><circle cx="78" cy="20" r="16" /><g fill={oro} stroke="none"><circle cx="71" cy="20" r="2.4" /><circle cx="78" cy="20" r="2.4" /><circle cx="85" cy="20" r="2.4" /></g></svg></div>
+    <div style={{marginTop: 20, fontSize: px, lineHeight: 1.08, letterSpacing: '-0.05em', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 8}}>{raya(104)}<span style={{background: '#FBF3CC', padding: '0 12px 8px'}}>{titulo}</span>{raya(104)}</div>
+    <div style={{marginTop: 16, height: 52, fontSize: 46, lineHeight: '52px', color: '#5a5a5e', whiteSpace: 'nowrap'}}>{tx.slice(0, n)}{Math.floor(t * 2.6) % 2 === 0 && <> {raya(42)}</>}</div>
+    {globo && <div style={{position: 'absolute', right: 46, top: -88, background: '#fff', borderRadius: 40, padding: '14px 30px 17px', fontSize: 36, lineHeight: 1, boxShadow: '0 10px 22px rgba(0,0,0,.24)'}}>{globo}<svg width="34" height="30" viewBox="0 0 34 30" style={{position: 'absolute', left: 26, bottom: -17}}><path d="M2 0 C4 14 2 22 0 28 C14 24 24 14 30 0 Z" fill="#fff" /></svg></div>}
+    {objeto && <Pieza {...objeto} />}{piezas.map((p, k) => <Estrella key={k} {...p} k={k} />)}</div></Sale>; };
+// 3 · ventana blanca con los tres puntos, palabra grande y apretada, etiqueta torcida debajo
+const Ventana = ({palabra, etiqueta, y, fin, x = 520, px = 190, cursor, objeto, piezas = []}) => { const {t} = usar(); if (t > fin) return null;
+  return <Sale fin={fin} x={x} y={y}><div style={{position: 'relative', background: '#fff', borderRadius: 32, padding: '46px 54px 28px', minWidth: 700, boxSizing: 'border-box', textAlign: 'center', boxShadow: SOMBRA}}>
+    <div style={{position: 'absolute', left: 32, top: 28, display: 'flex', gap: 12}}>{['#EE6A5F', '#F5BD4F', '#61C454'].map((c) => <span key={c} style={{width: 20, height: 20, borderRadius: 10, background: c}} />)}</div>
+    <div style={{fontFamily: 'Spartan V', fontSize: px, letterSpacing: '-0.075em', lineHeight: 0.86, color: '#1f1f21', whiteSpace: 'nowrap'}}>{palabra}</div>
+    <span style={{display: 'inline-block', marginTop: 2, fontFamily: 'Tight VI', fontSize: 58, letterSpacing: '-0.03em', lineHeight: 1, color: '#3f5230', background: PASTEL, padding: '7px 20px 11px', transform: 'rotate(-2.5deg)', whiteSpace: 'nowrap'}}>[ {etiqueta} ]</span>
+    {objeto && <Pieza {...objeto} />}{piezas.map((p, k) => <Estrella key={k} {...p} k={k} />)}{cursor && <Cursor {...cursor} />}</div></Sale>; };
+// 4 · dos fuentes grandes que se montan una sobre otra, sin tarjeta
+const Fuentes = ({grande, encima, firma, y, fin, px = 370, px2 = 178, tinta = '#161616', color = '#8DB84F', objeto, piezas = []}) => { const {t} = usar(); if (t > fin) return null;
+  return <Sale fin={fin} x={500} y={y}><div style={{position: 'relative', width: 860, height: 320}}>
+    <div style={{position: 'absolute', left: 110, top: 0, fontFamily: 'Bodoni V', fontSize: px, lineHeight: 0.8, letterSpacing: '-0.07em', color: tinta, whiteSpace: 'nowrap'}}>{grande}</div>
+    <div style={{position: 'absolute', left: 190, top: 172, fontFamily: 'Yellowtail V', fontSize: px2, lineHeight: 1, letterSpacing: '-0.02em', color, whiteSpace: 'nowrap', transform: 'rotate(-4deg)', transformOrigin: '0 50%'}}>{encima}</div>
+    <div style={{position: 'absolute', left: 0, top: -8, background: tinta, color: '#fff', fontFamily: 'Tight V', fontSize: 34, lineHeight: 1, letterSpacing: '-0.01em', padding: '13px 28px 16px', borderRadius: 40, transform: 'rotate(-5deg)'}}>{firma}</div>
+    {objeto && <Pieza {...objeto} />}{piezas.map((p, k) => <Estrella key={k} {...p} k={k} />)}</div></Sale>; };
 const Titulo = ({lineas: [arriba, medio, abajo], y, fin, baja, px = 210}) => { const {t} = usar(); if (t > fin) return null; const s = interpolate(t, [fin - 0.25, fin], [1, 0], lim);
   return <>{!baja && <AbsoluteFill style={{background: 'linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.28) 22%, transparent 42%)', opacity: s}} />}
     <div style={{position: 'absolute', left: 540, top: y, opacity: s, textAlign: 'center', color: BLANCO, transform: `translate(-50%,-50%) scale(${1 + 0.03 * t / fin})`}}><div style={{...chica(32), marginBottom: 26}}>{arriba}</div><Linea a={medio} b={abajo} px={px} ancho={ANCHO} /></div></>; };
@@ -116,12 +151,12 @@ const Cartel = ({desde, dur, textos, pinza}) => { const {t, fps} = usar(); const
 const Frase = ({desde, hasta, y, lineas, px = 84, color = '#fff', giro = 0, pinza}) => { const {t, fps} = usar(); if (t < desde || t > hasta) return null; const e = muelle(t - desde, fps, {damping: 14}), s = interpolate(t, [hasta - 0.15, hasta], [1, 0], lim);
   return <div style={{position: 'absolute', left: 540, top: y, transform: `translate(-50%,-50%) translateY(${(1 - e) * 50}px) rotate(${giro}deg) scale(${(0.82 + 0.18 * e) * (0.9 + 0.1 * s)})`}}><Sujeta pinza={pinza} /><Vidrio tono="rgba(17,17,17,.26)" radio={60} estilo={{position: 'relative', padding: '18px 50px 26px', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: SER, letterSpacing: '-0.04em', fontSize: px, lineHeight: 1.1, color}}>{lineas.map((l, i) => <div key={i}>{l.split('|').map((x, j) => <span key={j} style={j % 2 ? {fontFamily: ITA, color: ACENTO} : null}>{x}</span>)}</div>)}</Vidrio></div>; };
 
-const CAPAS = {titulo: Titulo, titulosticker: TituloSticker, lista: Lista, chip: Chip, lluvia: Lluvia, cartel: Cartel, frase: Frase, foto: Foto, caos: Caos, objeto: Objeto, letras3d: Letras3D, rombos: Rombos, etiqueta: Rotulo, garabatos: Garabatos};
+const CAPAS = {titulo: Titulo, titulosticker: TituloSticker, cuentas: Cuentas, nota: Nota, ventana: Ventana, fuentes: Fuentes, lista: Lista, chip: Chip, lluvia: Lluvia, cartel: Cartel, frase: Frase, foto: Foto, caos: Caos, objeto: Objeto, letras3d: Letras3D, rombos: Rombos, etiqueta: Rotulo, garabatos: Garabatos};
 // base: montaje con color hecho por vlog/montar.py (ya lleva cortes, zooms y barridos). capas y tiempos: vlog/capas.py
 export const Vlog = ({planos, capas = [], base, acento = BUTTER}) => { const {t} = usar();
   const v = {position: 'absolute', width: 1080, height: 1920};
   return <AbsoluteFill style={{background: NEGRO, '--acento': acento}}>
     <OffthreadVideo muted src={staticFile(base)} style={v} />
     {capas.map(({tipo, ...p}, i) => { const C = CAPAS[tipo]; return <C key={i} {...p} />; })}
-    <Subs planos={planos} sticker={capas.find((c) => c.tipo === 'titulosticker')} />
+    <Subs planos={planos} sticker={capas.find((c) => ['nota', 'ventana'].includes(c.tipo))} />
   </AbsoluteFill>; };
