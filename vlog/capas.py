@@ -33,7 +33,7 @@ i=hay("servie","e_nivel")
 if i: capa("chip","pop",.25,desde=T[i]["t"]+.15,dur=2.0,hora="16h06" if not ES else "16:06",lugar=fr("en route !","¡en camino!"),icono="scooter",y=400,e=.9,pinza=[PZ("chincheta",92,8,110,8)])
 i=hay("pluie","e_lluvia")
 if i: capa("lluvia","swish",.25,desde=a(i,6.1 if i=="pluie" else 6.97),hasta=fin(i)-.02,texto=fr("il va |pleuvoir","va a |llover"),pinza=[PZ("imperdible",88,4,96,8)])
-if "foto" in T: capa("foto","click",.8,desde=T["foto"]["t"],hasta=fin("foto"),etiqueta=fr("le fruit qui pue","la fruta que apesta"),lineas=["mission","durian"] if not ES else ["misión","durian"]);F+=[[T["foto"]["t"]+.08+.07*q,"pop",.2] for q in range(4)]
+if "foto" in T: F.append([T["foto"]["t"]-1,os.environ.get("INTRO","intro_plato"),1.1]);capa("foto","click",.5,desde=T["foto"]["t"],hasta=fin("foto"),etiqueta=fr("le fruit qui pue","la fruta que apesta"),lineas=["mission","durian"] if not ES else ["misión","durian"]);F+=[[T["foto"]["t"]+.08+.07*q,"pop",.2] for q in range(4)]
 if "super" in T: capa("chip","pop",.25,desde=T["super"]["t"]+.12,dur=1.65,hora=fr("16h22","16:22"),lugar=fr("le supermarché","el súper"),icono="caddie",y=420,pinza=[PZ("clip_oliva",50,-30,150,3)])
 if "cherche" in T: capa("cartel","swish",.4,desde=a("cherche",3.0),dur=1.25,textos=["recherché","le durian","signe particulier : il pue"],pinza=[PZ("clip_leopardo",50,-36,170,-4)])
 # memes DENTRO de la escena, detras de las personas (dentro.py): x,y = centro de la base. sigue=1 si la camara se mueve

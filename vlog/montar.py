@@ -7,7 +7,7 @@ nf=lambda p:round(p["quieto"]*FPS) if "quieto" in p else round((p["out"]-p["in"]
 ini=[];c=0
 for i in S: ini.append(c);c+=nf(P[i])
 barr=[ini[k] for k in range(1,len(S)) if LUGAR[P[S[k]]["src"]]!=LUGAR[P[S[k-1]]["src"]]]
-enc=["-c:v","libx264","-preset","veryfast" if FPS==30 else "medium","-crf","16","-pix_fmt","yuv420p"]
+enc=["-c:v","libx264","-preset","veryfast","-crf","16" if FPS==30 else "14","-pix_fmt","yuv420p"]
 e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv",*enc,"-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",OUT+".v.mp4"],stdin=subprocess.PIPE)
 cv2.setNumThreads(1)
 for k,i in enumerate(S):

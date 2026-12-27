@@ -41,3 +41,4 @@ Orden: `FX=fx30 montar.py` -> `cabezas.py VIDEO` (coronillas en la cocina) -> `t
 - En `vlog.json` el `*` que destaca una palabra va siempre al final de la línea.
 - Final 4K 60: `cuatrok.py VIDEO` (antes, una vez, `colorear.py 2160_60` y `fx.py 2160 60`). Se puede reanudar.
 - Aperturas aprobadas (27/12/2026; sustituyen al sticker y a la nota de papel): `cuentas` (principal), `nota` (prueba 1, los subtítulos se escriben dentro), `ventana` (prueba 2), `tareas` (prueba 3). `fuentes` y `camara` quedan como alternativas no elegidas. Se eligen en `capas.py`; componentes en `Vlog.jsx`. Las cuentas no tienen acentos. Copiar las fuentes nuevas de `marca/fuentes` y `cuenta_00..25.png` a `pub/`.
+- « mission durian »: intro de plató (`intro_show.py plato`, golpe a 1,0 s del archivo; en `capas.py` empieza 1 s antes del corte) y ella bailando con los golpes (`baila` en `Foto`). `sonido.py VIDEO` rehace solo el sonido de un final. `portada.py`: portadas con cuentas de letras.
