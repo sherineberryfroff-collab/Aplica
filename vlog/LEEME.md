@@ -20,3 +20,6 @@ Monta los ocho con `banco30_nat.mp4` en `nat/`, enlázalos en `pub/` y lanza `te
 
 ## Lluvia con gotas y fruta que brilla
 `mascaras.py` (SAM 2.1 small en onnx, de onnx-community, en `sam/`) saca las máscaras de ella y del durián (copia en `datos/masc/*.npz`). `fx.py 1080 30 banco30_nat.mp4 banco_1080_30/tomas.json fx30` pinta la lluvia (la del reel de Bali en enero, detrás y delante de ella) y la luz de la fruta. `FX=fx30 montar.py ...` usa esas tomas. Color de acento: butter `#F8E7A6` (verde pastel de reserva `#CFE3B4`, clave `acento` del props).
+
+## Tipografía y capas (27/12/2026, referencia de Sherine)
+Títulos: Pinyon Script sobre Playfair Display (marca/fuentes), línea pequeña en Poppins. Subtítulos en Poppins; la palabra destacada combina fuentes por turnos (`Destaca`). `caos` = planos reales de tráfico que se amontonan (`pub/caos/1..8.mp4`, copia en project-files/editor/vlog/pub). `foto` = « mission durian ». `objeto` = `pub/cafe.png` y `pub/redbull.png` recortados: si no existen, no salen.
