@@ -1,6 +1,6 @@
 # capas.py VIDEO : props de Remotion (subtítulos, título, cristal) y lista de efectos de sonido, a partir de vlog.json y los tiempos del montaje
 import sys,json,os
-N=sys.argv[1];J=json.load(open("vlog.json"));P=J["planos"];S=json.load(open(f"nat/{N}.mp4.json"));ES=N[:2]=="ES";fr=lambda f,e:e if ES else f
+N=sys.argv[1];J=json.load(open("vlog.json"));P=J["planos"];K4=os.environ.get("K4");S=json.load(open(f"{'nat60' if K4 else 'nat'}/{N}.mp4.json"));ES=N[:2]=="ES";fr=lambda f,e:e if ES else f
 T={s["id"]:s for s in S};C=[];F=[];FIN=S[-1]["t"]+S[-1]["d"]
 def a(i,src):  # segundo del clip original -> segundo del video
     return T[i]["t"]+(src-P[i]["in"])/P[i].get("vel",1)
@@ -12,7 +12,10 @@ def capa(tipo,s=None,g=.35,**k):
 # titulo: linea pequena, caligrafia, serif, abajo?
 TIT={"FR-principal":("berryvlog","le fruit","qui pue",1),"FR-prueba-1-ca-se-mange":("berryvlog","ça se","mange ?",0),"FR-prueba-2-l-odeur":("berryvlog","l'odeur","du durian",0),"FR-prueba-3-bali-chill":("berryvlog","Bali","pas si chill",0),
 "ES-principal":("berryvlog","la fruta","que apesta",1),"ES-prueba-1-no-se-come":("berryvlog","esto","no se come",0),"ES-prueba-2-apesta":("berryvlog","¿a qué huele","un durian?",0),"ES-prueba-3-bali-chill":("berryvlog","Bali","no es tan chill",0)}[N]
-capa("titulo",lineas=TIT[:3],y=1160 if TIT[3] else 400,fin=min(2.2,max(1.8,S[0]["d"])),baja=TIT[3])
+FT=min(2.2,max(1.8,S[0]["d"]))
+if TIT[3]: capa("titulo",lineas=TIT[:3],y=1160,fin=FT,baja=1)
+else:
+    k_=P[S[0]["id"]]["src"] in("0018","0019");capa("titulosticker",lineas=TIT[:3],y=520 if k_ else 1262,fin=FT,img="n_gato_gafas" if k_ else "durian_medio",alto=235 if k_ else 175,olor=not k_)
 def pega(img,d,h,x,y,alto,giro=0,k=1,s="pop",g=.3,**m): capa("objeto",s,g,img=f"rec/{img}.png",desde=d,hasta=h,x=x,y=y,alto=alto,giro=giro,k=k,**m)
 i=hay("cafe","e_cafe")
 if i:
@@ -38,9 +41,12 @@ DEN=[]
 def mete(i,img,x,y,alto,d=.3,h=None,giro=0,g=.3,**m):
     if i in T: DEN.append(dict(plano=i,t=T[i]["t"]+d,h=h or fin(i),img=img,x=x,y=y,alto=alto,giro=giro,**m));F.append([T[i]["t"]+d,"pop",g])
 i=hay("trafic","e_chill")
-if i: mete(i,"n_gato_gafas",733,1125,330,d=next((a(i,t) for t,x in P[i].get("pal_es" if ES else "pal_fr",[]) if "stressant" in x or "chill" in x),T[i]["t"]+1)-T[i]["t"],detras=0,sigue=1)
+if i: mete(i,"n_gato_gafas",*((733,1125) if i=="trafic" else (195,1290)),330,d=next((a(i,t) for t,x in P[i].get("pal_es" if ES else "pal_fr",[]) if "stressant" in x or "chill" in x),T[i]["t"]+1)-T[i]["t"],detras=0,sigue=1)
 mete("servie","gato_26",55,900,370,d=1.23,giro=-14,sigue=1)
 mete("pue","n_bolsa",930,1400,430,d=.5);mete("malade","n_mono0",150,806,370,d=.35);mete("textura","gato_33",165,806,350,d=1.2)
+mete("e_huele1","gato_36",130,985,380,d=.5,sigue=1);mete("e_no","gato_29",250,836,330,d=.25);mete("e_pincha","gatob_llora",120,836,250,d=.35);mete("e_apesta","n_mono0",150,806,370,d=.3)
+mete("e_prueba","n_perro",160,806,370,d=.25);mete("e_joder","gato_27",215,806,390,d=.2);mete("e_nosecome","gato_34",900,806,330,d=.35)
+if "e_huele1" in T: dibuja(T["e_huele1"]["t"]+.4,fin("e_huele1"),("olor",530,330,110,dict(color="#E9F0D8")))
 mete("comer","n_perro",170,806,380,d=.5);mete("beurk","gato_01",420,800,340,d=.2,giro=-6);mete("traga","gatob_llora",400,800,270,d=max(0,a("traga",111.2)-T["traga"]["t"]) if "traga" in T else 0)
 i=hay("klaxon","e_trafico")
 if i:
@@ -59,7 +65,7 @@ if i: F+=[[T[i]["t"]+.1,"rise",.18],[T[i]["t"]+.45,"ding",.22]]   # la fruta se 
 if "beurk" in T:
     capa("letras3d","swish",.35,desde=T["beurk"]["t"]+.05,hasta=fin("beurk"),texto=fr("BEURK","PUAJ"),y=1290,alto=190 if not ES else 215)
 u=hay("adios","e_nosecome");d=T[u]["t"]+(.9 if u=="adios" else .75)
-capa("frase","pop",.3,desde=d,hasta=FIN+9,y=1165,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88,pinza=[PZ("chincheta",93,2,110,8)]);pega("n_mano",d+.45,FIN+9,865,1232,112,giro=-8,s="click",g=.5)
+capa("frase","pop",.3,desde=d,hasta=FIN+9,y=1165 if u=="adios" else 1235,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88,pinza=[PZ("chincheta",98,-10,100,8)]);pega("n_mano",d+.45,FIN+9,865,1232 if u=="adios" else 1302,112,giro=-8,s="click",g=.5)
 f=f"props/{N}.cabezas.json"   # rombo de los Sims siguiendo a cada persona en la cocina (cabezas.py)
 if os.path.exists(f):
     K=json.load(open(f));CH={"casa":120,"dura":130,"culo":100,"pue":130}
@@ -70,5 +76,5 @@ key="pal_es" if ES else "pal_fr"
 pl=[dict(id=s["id"],t=s["t"],d=s["d"],pal=[] if s["id"] in("culo","beurk") else [[round(a(s["id"],t),3),x] for t,x in P[s["id"]].get(key,[])]) for s in S]
 falta=[s["id"] for s in S if P[s["id"]]["voz"] and not P[s["id"]].get(key)]
 C.sort(key=lambda c:c["tipo"] not in("rombos",))
-os.makedirs("props",exist_ok=True);json.dump(DEN,open(f"props/{N}.dentro.json","w"));json.dump(dict(composicion="Vlog",fps=30,duracion=FIN,base=f"{N}.mp4",planos=pl,capas=C),open(f"props/{N}.json","w"),ensure_ascii=False)
-json.dump(sorted(F),open(f"props/{N}.sfx.json","w"));print(N,round(FIN,1),"capas",len(C),"sin subtítulo:",falta,"fotos:",",".join(str(round((c.get("desde",c.get("ini",0))+.7)*30)) for c in C))
+os.makedirs("props",exist_ok=True);json.dump(DEN,open(f"props/{N}{'_4k' if K4 else ''}.dentro.json","w"));json.dump(dict(composicion="Vlog",fps=60 if K4 else 30,escala=2 if K4 else 1,duracion=FIN,base=f"{N}.mp4",planos=pl,capas=C),open(f"props/{N}{'_4k' if K4 else ''}.json","w"),ensure_ascii=False)
+json.dump(sorted(F),open(f"props/{N}{'_4k' if K4 else ''}.sfx.json","w"));print(N,round(FIN,1),"capas",len(C),"sin subtítulo:",falta,"fotos:",",".join(str(round((c.get("desde",c.get("ini",0))+.7)*30)) for c in C))

@@ -1,11 +1,13 @@
 # dentro.py VIDEO [fotograma,fotograma...] : mete los memes DENTRO de la escena, detras de las personas, y los pega al fondo aunque la camara se mueva
+# K4=1 en el entorno: version 4K 60 (nat60 -> pub60)
 # lee props/VIDEO.dentro.json (lo escribe capas.py): [{plano,t,h,img,x,y,alto,giro}] con x,y = centro de la base en 1080x1920. nat/VIDEO.mp4 -> pub/VIDEO.mp4
 import sys,json,subprocess,numpy as np,cv2,os,mediapipe as mp
 from mediapipe.tasks import python as P
 from mediapipe.tasks.python import vision as V
-N=sys.argv[1];FOT=[int(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else None
-M=json.load(open(f"props/{N}.dentro.json"));T={s["id"]:s for s in json.load(open(f"nat/{N}.mp4.json"))}
-c=cv2.VideoCapture(f"nat/{N}.mp4");W,H,F,NF=[int(round(c.get(k))) for k in(3,4,5,7)];K=W/1080
+N=sys.argv[1];K4=os.environ.get("K4");Q="_4k" if K4 else "";NAT,PUB=("nat60","pub60") if K4 else ("nat","pub")
+FOT=[int(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else None
+M=json.load(open(f"props/{N}{Q}.dentro.json"));T={s["id"]:s for s in json.load(open(f"{NAT}/{N}.mp4.json"))}
+c=cv2.VideoCapture(f"{NAT}/{N}.mp4");W,H,F,NF=[int(round(c.get(k))) for k in(3,4,5,7)];K=W/1080
 s=V.ImageSegmenter.create_from_options(V.ImageSegmenterOptions(base_options=P.BaseOptions(model_asset_path="/mnt/project-files/editor/berry/selfie.tflite"),output_confidence_masks=True))
 def persona(f):   # 0..1, borde afinado con filtro guiado (pelo)
     m=1-s.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=cv2.cvtColor(cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2RGB))).confidence_masks[0].numpy_view().squeeze().astype(np.float32)
@@ -22,9 +24,9 @@ def pon(f,m,n,mat):
     so=np.zeros((H//4,W//4),np.float32);z=(m["A"]@np.float64([x,y,1]))[:2]/4;cv2.ellipse(so,(int(z[0]),int(z[1])),(int(w*e*.42/4)+1,max(2,int(9*K/4*2))),0,0,360,.55,-1);so=cv2.resize(cv2.GaussianBlur(so,(0,0),4*K),(W,H))
     v=1-mat;f=f*(1-(so*v*(1-al))[...,None]);a=(al*v)[...,None];return f*(1-a)+o[...,:3]*a
 if not FOT:
-    if os.path.exists(f"pub/{N}.mp4"): os.remove(f"pub/{N}.mp4")
-    e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(F),"-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv","-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",f"pub/{N}.mp4"],stdin=subprocess.PIPE)
-d=subprocess.Popen(["ffmpeg","-v","error","-i",f"nat/{N}.mp4","-map","0:v:0","-vf","scale=in_color_matrix=bt709","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
+    if os.path.exists(f"{PUB}/{N}.mp4"): os.remove(f"{PUB}/{N}.mp4")
+    e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(F),"-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv","-c:v","libx264","-preset","veryfast","-crf","14","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",f"{PUB}/{N}.mp4"],stdin=subprocess.PIPE)
+d=subprocess.Popen(["ffmpeg","-v","error","-i",f"{NAT}/{N}.mp4","-map","0:v:0","-vf","scale=in_color_matrix=bt709","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
 ant=None
 for n in range(NF):
     b=d.stdout.read(W*H*3)

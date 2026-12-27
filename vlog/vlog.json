@@ -1127,7 +1127,7 @@
 ],
 [
 4.25,
-"servida* hoy"
+"servida hoy*"
 ]
 ]
 },
@@ -1701,6 +1701,7 @@
 "e_hoy",
 "e_falta",
 "e_fruta",
+"foto",
 "e_nivel",
 "e_lluvia",
 "e_esperemos",

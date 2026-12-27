@@ -37,3 +37,6 @@ Orden: `FX=fx30 montar.py` -> `cabezas.py VIDEO` (coronillas en la cocina) -> `t
 - Tarjetas con `pinza=[PZ(img,x%,y,alto,giro)]`. Dibujos blancos a mano: `dibuja(...)`. Etiqueta pastel `[texto]`: capa `etiqueta`.
 - « mission durian »: collage (`Foto`): fondo de durians (`pub/pila.jpg`), papel roto, polaroid, cámara con pantalla y medio durian, todo recortado de sus vídeos.
 - Letras 3D recoloreadas a la paleta: `pal_X.png` (mantequilla, salvia, madera, crema).
+- Título de apertura de las pruebas: sticker troquelado (`titulosticker` en `capas.py`, `TituloSticker` en `Vlog.jsx`), nunca nota de papel (Sherine, 27/12/2026). Sin tapar la boca: y=520 si abre con tráfico, y=1262 si abre en la cocina; se va a los 2 s.
+- En `vlog.json` el `*` que destaca una palabra va siempre al final de la línea.
+- Final 4K 60: `cuatrok.py VIDEO` (antes, una vez, `colorear.py 2160_60` y `fx.py 2160 60`). Se puede reanudar.
