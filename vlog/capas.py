@@ -29,6 +29,8 @@ if "culo" in T:
     f=[(58.95,"la sueur"),(59.5,"les pieds"),(59.86,"le cul")] if not ES else [(59.0,"sudor"),(59.5,"pies"),(60.05,"culo")]
     capa("lista","swish",.25,ini=T["culo"]["t"]+.05,fin=fin("culo"),titulo=fr("ça sent :","huele a:"),filas=[[a("culo",t),x] for t,x in f],y=190);F+=[[a("culo",t),"pop",.3] for t,_ in f]
 if "bocado" in T: capa("frase","pop",.25,desde=T["bocado"]["t"]+.1,hasta=fin("bocado"),y=290,lineas=[fr("première bouchée…","primer bocado…")],px=104)
+i=hay("huele","e_nose")
+if i: F+=[[T[i]["t"]+.1,"rise",.18],[T[i]["t"]+.45,"ding",.22]]   # la fruta se ilumina
 u=hay("adios","e_nosecome");capa("frase","pop",.3,desde=T[u]["t"]+(.9 if u=="adios" else .75),hasta=FIN+9,y=300,lineas=[fr("t'aurais goûté, toi ?","¿tú lo probarías?")],px=100)
 LUG=lambda i:"0027" if P[i]["src"]=="0026" else {"0003":"0001","0009":"0010","0015":"0012","0011":"0012","0019":"0018"}.get(P[i]["src"],P[i]["src"])
 F+=[[T[q["id"]]["t"]-.12,"whoosh",.22] for p,q in zip(S,S[1:]) if LUG(p["id"])!=LUG(q["id"])]

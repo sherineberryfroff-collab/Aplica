@@ -12,7 +12,9 @@ e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24
 cv2.setNumThreads(1)
 for k,i in enumerate(S):
     p=P[i];r=donde[i];n=nf(p);v=p.get("vel",1);t=r["t"]+p["in"]-r["a"]
-    d=subprocess.Popen(["ffmpeg","-v","error","-threads","2","-ss",f"{t+.25/FPS:.4f}","-t",str(n/FPS*v+.2),"-i",BANCO,"-map","0:v:0","-vf",f"setpts=(PTS-STARTPTS)/{v},fps={FPS},scale={W}:{H}:in_color_matrix=bt709","-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE);fr=None
+    B_=BANCO;x_=f"{os.environ.get('FX','')}/{r['ids'][0]}.mp4"   # toma con efecto (fx.py), si la hay
+    if os.path.exists(x_): B_=x_;t=p["in"]-r["a"]
+    d=subprocess.Popen(["ffmpeg","-v","error","-threads","2","-ss",f"{t+.25/FPS:.4f}","-t",str(n/FPS*v+.2),"-i",B_,"-map","0:v:0","-vf",f"setpts=(PTS-STARTPTS)/{v},fps={FPS},scale={W}:{H}:in_color_matrix=bt709","-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE);fr=None
     for j in range(n):
         b=d.stdout.read(W*H*3)
         if len(b)==W*H*3: fr=np.frombuffer(b,np.uint8).reshape(H,W,3)

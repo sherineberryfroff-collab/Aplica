@@ -17,3 +17,6 @@ Límite de la carpeta del proyecto: 500 MiB por archivo; con `CRF=14.5` delante,
 
 ## Capas (subtítulos, título, cristal, sonidos)
 Monta los ocho con `banco30_nat.mp4` en `nat/`, enlázalos en `pub/` y lanza `terminar.py VIDEO`: `capas.py` decide qué lleva cada vídeo según sus planos e idioma, Remotion lo pinta (`Vlog.jsx`) y se mezclan los efectos. Sale `fin/VIDEO.mp4`.
+
+## Lluvia con gotas y fruta que brilla
+`mascaras.py` (SAM 2.1 small en onnx, de onnx-community, en `sam/`) saca las máscaras de ella y del durián (copia en `datos/masc/*.npz`). `fx.py 1080 30 banco30_nat.mp4 banco_1080_30/tomas.json fx30` pinta la lluvia (la del reel de Bali en enero, detrás y delante de ella) y la luz de la fruta. `FX=fx30 montar.py ...` usa esas tomas. Color de acento: butter `#F8E7A6` (verde pastel de reserva `#CFE3B4`, clave `acento` del props).
