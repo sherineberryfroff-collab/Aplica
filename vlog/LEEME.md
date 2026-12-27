@@ -23,3 +23,9 @@ Monta los ocho con `banco30_nat.mp4` en `nat/`, enlázalos en `pub/` y lanza `te
 
 ## Tipografía y capas (27/12/2026, referencia de Sherine)
 Títulos: Pinyon Script sobre Playfair Display (marca/fuentes), línea pequeña en Poppins. Subtítulos en Poppins; la palabra destacada combina fuentes por turnos (`Destaca`). `caos` = planos reales de tráfico que se amontonan (`pub/caos/1..8.mp4`, copia en project-files/editor/vlog/pub). `foto` = « mission durian ». `objeto` = `pub/cafe.png` y `pub/redbull.png` recortados: si no existen, no salen.
+
+## Recursos de Sherine (stickers) y reglas del 27/12/2026
+- Originales, piezas recortadas y pegatinas listas (borde blanco) solo en `/mnt/project-files/editor/vlog/recursos/` (`originales`, `piezas`, `pegatinas`): son imágenes de terceros y este repo es público, no subirlas aquí. Copiar `pegatinas/` a `pub/rec/`.
+- `tools/recortes.py [grupos]` recorta las láminas. Letras 3D: `abc_X.png` (sin V; C y Q con el hueco sucio). Pegatinas con `pega(img,desde,hasta,x,y,alto)` en `capas.py`; `anima`: `cuelga` (bolsas de suero), `rombo` (Sims), `tiembla`. Palabra en 3D: capa `letras3d`.
+- Dos fuentes combinadas: siempre en la misma línea y entrando a la vez (`Linea` en `Vlog.jsx`, ajusta sola el tamaño a 800 px).
+- Zonas seguras (1080x1920): textos y tarjetas entre y=270 y y=1500, x=60 a 940; subtítulos en y=1375. Tarjeta « recherché » centrada (540, 780).
