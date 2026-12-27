@@ -17,7 +17,7 @@ def hacer10(r,o,cx,clave):
     # 10 bits: se amplía cada plano YUV por separado, sin pasar por RGB (mismo color exacto que el original y menos trabajo)
     a,b=r["a"],r["b"];x=np.clip(cx*3840-607.5,0,3840-1215);x0=int(x.min())//4*4;cw=min(3840-x0,(int(x.max())+1215+8-x0+3)//4*4);z=W/1215
     p=subprocess.Popen(["ffmpeg","-v","error","-threads","2","-ss",str(a),"-t",str(b-a+.3),"-i",f"raw/{r['src']}.mp4","-map","0:v:0","-vf",f"fps={FPS},crop={cw}:2160:{x0}:0","-f","rawvideo","-pix_fmt","yuv420p10le","-"],stdout=subprocess.PIPE)
-    e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","yuv420p10le","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx265","-preset","ultrafast","-crf","12","-tag:v","hvc1","-x265-params","log-level=error:pools=4:frame-threads=2:rc-lookahead=8","-color_range","tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",o],stdin=subprocess.PIPE)
+    e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","yuv420p10le","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx265","-preset","ultrafast","-crf",os.environ.get("CRF","12"),"-tag:v","hvc1","-x265-params","log-level=error:pools=4:frame-threads=2:rc-lookahead=8","-color_range","tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",o],stdin=subprocess.PIPE)
     n=cw*2160*3;q0=None
     for i in range(r["n"]):
         q=p.stdout.read(n)
