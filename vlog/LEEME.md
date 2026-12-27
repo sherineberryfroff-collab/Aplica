@@ -29,3 +29,11 @@ Títulos: Pinyon Script sobre Playfair Display (marca/fuentes), línea pequeña 
 - `tools/recortes.py [grupos]` recorta las láminas. Letras 3D: `abc_X.png` (sin V; C y Q con el hueco sucio). Pegatinas con `pega(img,desde,hasta,x,y,alto)` en `capas.py`; `anima`: `cuelga` (bolsas de suero), `rombo` (Sims), `tiembla`. Palabra en 3D: capa `letras3d`.
 - Dos fuentes combinadas: siempre en la misma línea y entrando a la vez (`Linea` en `Vlog.jsx`, ajusta sola el tamaño a 800 px).
 - Zonas seguras (1080x1920): textos y tarjetas entre y=270 y y=1500, x=60 a 940; subtítulos en y=1375. Tarjeta « recherché » centrada (540, 780).
+
+## v10 (27/12/2026): collage, memes dentro de la escena y pinzas
+Orden: `FX=fx30 montar.py` -> `cabezas.py VIDEO` (coronillas en la cocina) -> `terminar.py VIDEO` (capas -> `dentro.py` -> Remotion -> sonido).
+- `dentro.py`: mete los memes detrás de las personas (silueta mediapipe + filtro guiado), con sombra y pegados al fondo si la cámara se mueve (`sigue=1`). Se colocan con `mete(plano,img,x,y,alto,d=...)` en `capas.py`: x,y = centro de la base (balda, poste, encimera). Prueba rápida: `dentro.py VIDEO 425,1050` -> /tmp/dentro_NNNN.jpg. Lee `nat/`, escribe `pub/`.
+- `cabezas.py` + capa `rombos`: rombo de los Sims sobre cada persona en todos los planos de cocina. Es el único elemento de los Sims que se queda.
+- Tarjetas con `pinza=[PZ(img,x%,y,alto,giro)]`. Dibujos blancos a mano: `dibuja(...)`. Etiqueta pastel `[texto]`: capa `etiqueta`.
+- « mission durian »: collage (`Foto`): fondo de durians (`pub/pila.jpg`), papel roto, polaroid, cámara con pantalla y medio durian, todo recortado de sus vídeos.
+- Letras 3D recoloreadas a la paleta: `pal_X.png` (mantequilla, salvia, madera, crema).

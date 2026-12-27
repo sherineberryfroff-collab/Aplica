@@ -18,40 +18,57 @@ i=hay("cafe","e_cafe")
 if i:
     c,r=(6.62,7.55) if i=="cafe" else (3.78,4.6)
     pega("suero_cafe",a(i,c)-.1,fin(i)+.6,200,185,590,s="swish",anima="cuelga");pega("suero_redbull",a(i,r)-.1,fin(i)+.6,850,185,590,k=2,s="swish",anima="cuelga");pega("gatob_redbull",a(i,r)+.12,fin(i)+.6,800,940,330,giro=5)
+PZ=lambda img,x,y,alto,giro=0:dict(img="n_"+img,x=x,y=y,alto=alto,giro=giro)   # pinza que sujeta una tarjeta (x en %, y en px desde su borde de arriba)
+dibuja=lambda d,h,*l:capa("garabatos",desde=d,hasta=h,lista=[dict(tipo=t,x=x,y=y,px=px,**m) for t,x,y,px,m in l])
+ft=TIT[3] and min(2.2,max(1.8,S[0]["d"]))
+if ft:   # portada: medio durian, olor y brillos
+    capa("objeto",img="rec/durian_medio.png",desde=-1,hasta=ft,x=215,y=985,alto=270,giro=-10,k=1);dibuja(0,ft,("olor",215,790,110,{}),("brillo",960,1290,64,{}),("brillo",110,1265,54,{}),("estrella",905,1040,58,dict(giro=12)))
+i=next((s["id"] for s in S for _,x in P[s["id"]].get("pal_es" if ES else "pal_fr",[]) if x.lower().rstrip("*") in("de sensations fortes","sensaciones fuertes","de sensaciones fuertes")),None)
+if i:
+    d=next(a(i,t) for t,x in P[i]["pal_es" if ES else "pal_fr"] if "fortes" in x or "fuertes" in x);h=min(fin(i),d+1.3);pega("n_fuego",d,h,215,1200,230,giro=-8);pega("n_fuego",d+.1,h,865,1200,230,giro=8,k=3,s=None)
 i=hay("servie","e_nivel")
-if i: capa("chip","pop",.25,desde=T[i]["t"]+.15,dur=2.0,hora="16h06" if not ES else "16:06",lugar=fr("en route !","¡en camino!"),icono="scooter",y=380,e=.9)
+if i: capa("chip","pop",.25,desde=T[i]["t"]+.15,dur=2.0,hora="16h06" if not ES else "16:06",lugar=fr("en route !","¡en camino!"),icono="scooter",y=400,e=.9,pinza=[PZ("chincheta",92,8,110,8)])
 i=hay("pluie","e_lluvia")
-if i: capa("lluvia","swish",.25,desde=a(i,6.1 if i=="pluie" else 6.97),hasta=fin(i)-.02,texto=fr("il va |pleuvoir","va a |llover"))
-if "foto" in T: capa("foto","click",.8,desde=T["foto"]["t"],hasta=fin("foto"),lineas=["berryvlog","mission","durian"],)
-if "super" in T: capa("chip","pop",.25,desde=T["super"]["t"]+.12,dur=1.65,hora=fr("16h22","16:22"),lugar=fr("le supermarché","el súper"),icono="caddie",y=380)
-if "cherche" in T: capa("cartel","swish",.4,desde=a("cherche",3.0),dur=1.25,textos=["recherché","le durian","signe particulier : il pue"])
+if i: capa("lluvia","swish",.25,desde=a(i,6.1 if i=="pluie" else 6.97),hasta=fin(i)-.02,texto=fr("il va |pleuvoir","va a |llover"),pinza=[PZ("imperdible",88,4,96,8)])
+if "foto" in T: capa("foto","click",.8,desde=T["foto"]["t"],hasta=fin("foto"),etiqueta=fr("le fruit qui pue","la fruta que apesta"),lineas=["mission","durian"] if not ES else ["misión","durian"]);F+=[[T["foto"]["t"]+.08+.07*q,"pop",.2] for q in range(4)]
+if "super" in T: capa("chip","pop",.25,desde=T["super"]["t"]+.12,dur=1.65,hora=fr("16h22","16:22"),lugar=fr("le supermarché","el súper"),icono="caddie",y=420,pinza=[PZ("clip_oliva",50,-30,150,3)])
+if "cherche" in T: capa("cartel","swish",.4,desde=a("cherche",3.0),dur=1.25,textos=["recherché","le durian","signe particulier : il pue"],pinza=[PZ("clip_leopardo",50,-36,170,-4)])
+# memes DENTRO de la escena, detras de las personas (dentro.py): x,y = centro de la base. sigue=1 si la camara se mueve
+DEN=[]
+def mete(i,img,x,y,alto,d=.3,h=None,giro=0,g=.3,**m):
+    if i in T: DEN.append(dict(plano=i,t=T[i]["t"]+d,h=h or fin(i),img=img,x=x,y=y,alto=alto,giro=giro,**m));F.append([T[i]["t"]+d,"pop",g])
+i=hay("trafic","e_chill")
+if i: mete(i,"n_gato_gafas",733,1125,330,d=next((a(i,t) for t,x in P[i].get("pal_es" if ES else "pal_fr",[]) if "stressant" in x or "chill" in x),T[i]["t"]+1)-T[i]["t"],detras=0,sigue=1)
+mete("servie","gato_26",55,900,370,d=1.23,giro=-14,sigue=1)
+mete("pue","n_bolsa",930,1400,430,d=.5);mete("malade","n_mono0",150,806,370,d=.35);mete("textura","gato_33",165,806,350,d=1.2)
+mete("comer","n_perro",170,806,380,d=.5);mete("beurk","gato_01",420,800,340,d=.2,giro=-6);mete("traga","gatob_llora",400,800,270,d=max(0,a("traga",111.2)-T["traga"]["t"]) if "traga" in T else 0)
 i=hay("klaxon","e_trafico")
 if i:
-    d,h=a(i,5.35 if i=="klaxon" else 3.95),fin(i)-.03;capa("caos",desde=d,hasta=h)
+    d,h=a(i,5.35 if i=="klaxon" else 3.95),fin(i)-.03;pega("n_semaforo",T[i]["t"]+.15,d+.5,210,560,520,giro=-4);capa("caos",desde=d,hasta=h)
     F+=[[d+(h-d)*.86*(q/8)**.72,"swish" if q%2 else "pop",.16+.02*q] for q in range(8)]+[[h-.75,"rise",.3]]
-if "casa" in T and T["casa"]["t"]>0: capa("chip","pop",.25,desde=T["casa"]["t"]+.1,dur=1.4,hora=fr("17h02","17:02"),lugar=fr("à la maison","en casa"),icono="casa",y=380)
+    pega("n_stop",h-1.25,h,255,1010,330,giro=-9,anima="tiembla");pega("n_gato_cascos",h-1.0,h,790,1060,420,giro=8,anima="tiembla",s=None);pega("gato_07",h-.8,h,540,640,470,s="pop",g=.35,anima="tiembla")
+if "casa" in T and T["casa"]["t"]>0: capa("chip","pop",.25,desde=T["casa"]["t"]+.1,dur=1.4,hora=fr("17h02","17:02"),lugar=fr("à la maison","en casa"),icono="casa",y=400,pinza=[PZ("clip_oro",50,-14,90)])
+if "dura" in T: pega("n_error",T["dura"]["t"]+.35,fin("dura"),270,480,270)
+if "dura" in T: capa("etiqueta","pop",.25,desde=T["dura"]["t"]+.15,hasta=fin("dura"),x=190,y=1190,texto=fr("la bête","la bestia"));dibuja(T["dura"]["t"]+.3,fin("dura"),("flecha",225,1330,130,dict(giro=22)))
 if "culo" in T:
     f=[(58.95,"la sueur"),(59.5,"les pieds"),(59.86,"le cul")] if not ES else [(59.0,"sudor"),(59.5,"pies"),(60.05,"culo")]
-    capa("lista","swish",.25,ini=T["culo"]["t"]+.05,fin=fin("culo"),titulo=fr("ça sent :","huele a:"),filas=[[a("culo",t),x] for t,x in f],y=290);F+=[[a("culo",t),"pop",.3] for t,_ in f]
-if "bocado" in T: capa("frase","pop",.25,desde=T["bocado"]["t"]+.1,hasta=fin("bocado"),y=350,lineas=[fr("première |bouchée…","primer |bocado…")],px=84)
+    capa("lista","swish",.25,ini=T["culo"]["t"]+.05,fin=fin("culo"),titulo=fr("ça sent :","huele a:"),filas=[[a("culo",t),x] for t,x in f],y=290,pinza=[PZ("pinza_cromo",50,-26,130)]);F+=[[a("culo",t),"pop",.3] for t,_ in f]
+if "bocado" in T: capa("frase","pop",.25,desde=T["bocado"]["t"]+.1,hasta=fin("bocado"),y=1300,lineas=[fr("première |bouchée…","primer |bocado…")],px=84,pinza=[PZ("clip_corazon",2,-14,140,-14)])
 i=hay("huele","e_nose")
 if i: F+=[[T[i]["t"]+.1,"rise",.18],[T[i]["t"]+.45,"ding",.22]]   # la fruta se ilumina
-u=hay("adios","e_nosecome");capa("frase","pop",.3,desde=T[u]["t"]+(.9 if u=="adios" else .75),hasta=FIN+9,y=350,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88)
-# stickers de Sherine
-if "casa" in T: pega("rombo_00",T["casa"]["t"]+.15,fin("casa"),505,655,170,anima="rombo",g=.15);pega("globo_00",T["casa"]["t"]+.45,fin("casa"),770,640,210,giro=0)
-i=hay("klaxon","e_trafico")
-if i: pega("gato_07",fin(i)-.85,fin(i)-.03,540,760,520,s="pop",g=.35,anima="tiembla")
-if "textura" in T: pega("gato_33",T["textura"]["t"]+1.2,fin("textura"),250,450,330,giro=-6)
-if "comer" in T: pega("rombo_01",T["comer"]["t"]+.3,fin("comer"),560,365,160,anima="rombo",g=.15);pega("globo_03",a("comer",48.0),fin("comer"),800,450,260)
-if "viens" in T:
-    for q,(m,h) in enumerate((("menu_04",96),("menu_05",116),("menu_08",100))): pega(m,T["viens"]["t"]+.12+q*.14,fin("viens"),300,345+q*145,h*1.15,g=.2)
 if "beurk" in T:
-    capa("letras3d","swish",.35,desde=T["beurk"]["t"]+.05,hasta=fin("beurk"),texto=fr("BEURK","PUAJ"),y=400,alto=165 if not ES else 200);pega("gato_01",T["beurk"]["t"]+.2,fin("beurk"),285,860,370,giro=-8,s=None)
-if "traga" in T: pega("gatob_llora",a("traga",111.2),fin("traga"),250,450,330,giro=-6)
+    capa("letras3d","swish",.35,desde=T["beurk"]["t"]+.05,hasta=fin("beurk"),texto=fr("BEURK","PUAJ"),y=1290,alto=190 if not ES else 215)
+u=hay("adios","e_nosecome");d=T[u]["t"]+(.9 if u=="adios" else .75)
+capa("frase","pop",.3,desde=d,hasta=FIN+9,y=1165,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88,pinza=[PZ("chincheta",93,2,110,8)]);pega("n_mano",d+.45,FIN+9,865,1232,112,giro=-8,s="click",g=.5)
+f=f"props/{N}.cabezas.json"   # rombo de los Sims siguiendo a cada persona en la cocina (cabezas.py)
+if os.path.exists(f):
+    K=json.load(open(f));CH={"casa":120,"dura":130,"culo":100,"pue":130}
+    capa("rombos",planos=[dict(t=T[i]["t"],d=T[i]["d"],alto=CH.get(i,165),cab=[[None if h and i=="pue" and h[0]<200 and h[1]>530 else h for h in c] for c in K[i]]) for i in T if K.get(i)])
 LUG=lambda i:"0027" if P[i]["src"]=="0026" else {"0003":"0001","0009":"0010","0015":"0012","0011":"0012","0019":"0018"}.get(P[i]["src"],P[i]["src"])
 F+=[[T[q["id"]]["t"]-.12,"whoosh",.22] for p,q in zip(S,S[1:]) if LUG(p["id"])!=LUG(q["id"])]
 key="pal_es" if ES else "pal_fr"
 pl=[dict(id=s["id"],t=s["t"],d=s["d"],pal=[] if s["id"] in("culo","beurk") else [[round(a(s["id"],t),3),x] for t,x in P[s["id"]].get(key,[])]) for s in S]
 falta=[s["id"] for s in S if P[s["id"]]["voz"] and not P[s["id"]].get(key)]
-os.makedirs("props",exist_ok=True);json.dump(dict(composicion="Vlog",fps=30,duracion=FIN,base=f"{N}.mp4",planos=pl,capas=C),open(f"props/{N}.json","w"),ensure_ascii=False)
+C.sort(key=lambda c:c["tipo"] not in("rombos",))
+os.makedirs("props",exist_ok=True);json.dump(DEN,open(f"props/{N}.dentro.json","w"));json.dump(dict(composicion="Vlog",fps=30,duracion=FIN,base=f"{N}.mp4",planos=pl,capas=C),open(f"props/{N}.json","w"),ensure_ascii=False)
 json.dump(sorted(F),open(f"props/{N}.sfx.json","w"));print(N,round(FIN,1),"capas",len(C),"sin subtítulo:",falta,"fotos:",",".join(str(round((c.get("desde",c.get("ini",0))+.7)*30)) for c in C))
