@@ -11,3 +11,6 @@ Carpeta de trabajo con `raw/NNNN.mp4` (o `graded/` con el LUT, misma duración),
 Límite de la carpeta del proyecto: 500 MiB por archivo; con `CRF=14.5` delante, banco.py pesa menos. El audio del banco: `audio_banco.py`.
 1. `banco.py 1080 30 banco30.mp4` (borrador) y `banco.py 2160 60 banco60.mp4 10` (HEVC 10 bits, lo que Sherine colorea). Guarda `tomas.json` con el segundo de cada plano.
 2. `montar.py VIDEO banco.mp4 banco_1080_30/tomas.json 1080 30 salida.mp4`. Con el color puesto: mismo comando con su archivo y `banco_2160_60/tomas.json`, 2160 y 60. El sonido sale siempre de `raw/`.
+
+## Color de Sherine
+`hacer_cube.py sin.mp4 con.mov tiempos.json lut/sherine.cube` saca su LUT comparando el mismo corte con y sin color (se comprueba con `sacar_lut.py`). `color.json` ajusta cada clip (luces, luz general, piel). `color.py fotos` crea los LUT y una comparación, `colorear.py 2160_60 banco60_nat.mp4` los aplica al banco. Después, `montar.py` como siempre.
