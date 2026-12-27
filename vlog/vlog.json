@@ -1,0 +1,1332 @@
+{
+ "planos": {
+  "cafe": {
+   "src": "0001",
+   "in": 6.28,
+   "out": 8.1,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     6.32,
+     "j'ai bu"
+    ],
+    [
+     6.62,
+     "un café*"
+    ],
+    [
+     7.12,
+     "et un"
+    ],
+    [
+     7.55,
+     "red bull*"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "dire": {
+   "src": "0001",
+   "in": 8.1,
+   "out": 10.42,
+   "voz": 1,
+   "z": [
+    1.12,
+    1.14
+   ],
+   "pal_fr": [
+    [
+     8.12,
+     "donc autant"
+    ],
+    [
+     8.58,
+     "vous dire"
+    ],
+    [
+     9.1,
+     "qu'aujourd'hui"
+    ],
+    [
+     9.7,
+     "c'est exactement"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "journee": {
+   "src": "0001",
+   "in": 10.42,
+   "out": 12.72,
+   "voz": 1,
+   "z": [
+    1,
+    1.03
+   ],
+   "pal_fr": [
+    [
+     10.42,
+     "le genre"
+    ],
+    [
+     10.62,
+     "de journée"
+    ],
+    [
+     10.98,
+     "où j'ai besoin"
+    ],
+    [
+     11.68,
+     "de sensations fortes*"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "fruit": {
+   "src": "0001",
+   "in": 12.72,
+   "out": 16.72,
+   "voz": 1,
+   "z": [
+    1.1,
+    1.2
+   ],
+   "pal_fr": [
+    [
+     12.78,
+     "donc quoi"
+    ],
+    [
+     13.15,
+     "de mieux"
+    ],
+    [
+     13.55,
+     "que d'aller goûter"
+    ],
+    [
+     14.5,
+     "le fruit"
+    ],
+    [
+     14.92,
+     "qui pue*"
+    ],
+    [
+     15.34,
+     "le plus"
+    ],
+    [
+     15.9,
+     "au monde"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "servie": {
+   "src": "0010",
+   "in": 1.62,
+   "out": 4.86,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     1.66,
+     "la vérité"
+    ],
+    [
+     2.22,
+     "c'est que"
+    ],
+    [
+     2.46,
+     "niveau"
+    ],
+    [
+     2.78,
+     "sensations fortes"
+    ],
+    [
+     3.58,
+     "je pense que"
+    ],
+    [
+     4.2,
+     "je vais"
+    ],
+    [
+     4.36,
+     "être servie*"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "pluie": {
+   "src": "0010",
+   "in": 4.86,
+   "out": 9.62,
+   "voz": 1,
+   "z": [
+    1.07,
+    1.1
+   ],
+   "pal_fr": [
+    [
+     4.9,
+     "parce que"
+    ],
+    [
+     5.0,
+     "j'ai l'impression"
+    ],
+    [
+     5.52,
+     "que je vais"
+    ],
+    [
+     5.88,
+     "me prendre"
+    ],
+    [
+     6.1,
+     "une rafale*"
+    ],
+    [
+     7.62,
+     "sur la gueule"
+    ],
+    [
+     8.5,
+     "et j'espère"
+    ],
+    [
+     9.06,
+     "que non"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "super": {
+   "src": "0011",
+   "in": 0.9,
+   "out": 4.5,
+   "voz": 0,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [],
+   "cx": 0.6,
+   "cx2": 0.5,
+   "vel": 2.0,
+   "fy": 0.38
+  },
+  "ok": {
+   "src": "0012",
+   "in": 0.0,
+   "out": 0.55,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.08
+   ],
+   "pal_fr": [
+    [
+     0.05,
+     "ok"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "cherche": {
+   "src": "0012",
+   "in": 0.85,
+   "out": 3.46,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     0.92,
+     "on est en train"
+    ],
+    [
+     1.4,
+     "du coup"
+    ],
+    [
+     1.84,
+     "de chercher"
+    ],
+    [
+     2.4,
+     "le fruit"
+    ],
+    [
+     2.94,
+     "en question*"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "espere": {
+   "src": "0012",
+   "in": 4.06,
+   "out": 6.12,
+   "voz": 1,
+   "z": [
+    1.09,
+    1.12
+   ],
+   "pal_fr": [
+    [
+     4.12,
+     "j'espère"
+    ],
+    [
+     4.78,
+     "que je suis pas"
+    ],
+    [
+     5.26,
+     "venue ici"
+    ],
+    [
+     5.66,
+     "pour rien*"
+    ]
+   ],
+   "cara": 1,
+   "fy": 0.38
+  },
+  "huele": {
+   "src": "0017",
+   "in": 12.95,
+   "out": 15.55,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     13.0,
+     "oh…"
+    ],
+    [
+     14.24,
+     "ça sent fort*"
+    ],
+    [
+     15.02,
+     "en tout cas"
+    ]
+   ],
+   "cx": 0.53,
+   "cx2": 0.53,
+   "fy": 0.38
+  },
+  "huele2": {
+   "src": "0017",
+   "in": 17.0,
+   "out": 18.27,
+   "voz": 1,
+   "z": [
+    1.13,
+    1.16
+   ],
+   "pal_fr": [
+    [
+     17.05,
+     "je pourrais pas"
+    ],
+    [
+     17.5,
+     "dire si ça pue"
+    ]
+   ],
+   "cx": 0.545,
+   "cx2": 0.545,
+   "fy": 0.38
+  },
+  "huele3": {
+   "src": "0017",
+   "in": 18.78,
+   "out": 19.6,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     18.88,
+     "mais"
+    ],
+    [
+     19.0,
+     "ça sent fort*"
+    ]
+   ],
+   "cx": 0.545,
+   "cx2": 0.545,
+   "fy": 0.38
+  },
+  "trafic": {
+   "src": "0018",
+   "in": 0.0,
+   "out": 4.44,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     0.05,
+     "les gens"
+    ],
+    [
+     0.4,
+     "ils disent"
+    ],
+    [
+     0.72,
+     "que bali"
+    ],
+    [
+     1.34,
+     "c'est genre"
+    ],
+    [
+     2.22,
+     "hyper pas stressant*"
+    ],
+    [
+     3.12,
+     "et tout"
+    ],
+    [
+     3.6,
+     "mais la vérité"
+    ]
+   ],
+   "cx": 0.27,
+   "cx2": 0.42,
+   "fy": 0.38
+  },
+  "klaxon": {
+   "src": "0018",
+   "in": 4.44,
+   "out": 7.86,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.12
+   ],
+   "pal_fr": [
+    [
+     4.48,
+     "tout ce trafic"
+    ],
+    [
+     5.5,
+     "et tous"
+    ],
+    [
+     5.98,
+     "les klaxons*"
+    ],
+    [
+     6.54,
+     "et tout"
+    ],
+    [
+     6.96,
+     "me pètent"
+    ],
+    [
+     7.5,
+     "la tête"
+    ]
+   ],
+   "cx": 0.42,
+   "cx2": 0.42,
+   "fy": 0.38
+  },
+  "casa": {
+   "src": "0026",
+   "in": 8.1,
+   "out": 9.65,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     8.15,
+     "je sais pas"
+    ],
+    [
+     8.75,
+     "comment ça s'ouvre"
+    ]
+   ],
+   "cx": 0.44,
+   "cx2": 0.44,
+   "fy": 0.72
+  },
+  "dura": {
+   "src": "0026",
+   "in": 17.75,
+   "out": 19.5,
+   "voz": 1,
+   "z": [
+    1.2,
+    1.24
+   ],
+   "pal_fr": [
+    [
+     17.8,
+     "oh"
+    ],
+    [
+     18.25,
+     "c'est dur*"
+    ],
+    [
+     18.75,
+     "de ouf !"
+    ]
+   ],
+   "cx": 0.46,
+   "cx2": 0.46,
+   "fy": 0.72
+  },
+  "culo": {
+   "src": "0026",
+   "in": 58.1,
+   "out": 60.95,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     58.15,
+     "ça sent"
+    ],
+    [
+     58.95,
+     "la sueur"
+    ],
+    [
+     59.5,
+     "les pieds"
+    ],
+    [
+     59.86,
+     "et le cul*"
+    ],
+    [
+     60.4,
+     "en même temps"
+    ]
+   ],
+   "cx": 0.51,
+   "cx2": 0.51,
+   "fy": 0.72
+  },
+  "pue": {
+   "src": "0026",
+   "in": 76.4,
+   "out": 78.6,
+   "voz": 1,
+   "z": [
+    1.1,
+    1.13
+   ],
+   "pal_fr": [
+    [
+     76.45,
+     "la vérité"
+    ],
+    [
+     77.4,
+     "c'est que"
+    ],
+    [
+     77.75,
+     "ça pue*"
+    ]
+   ],
+   "cx": 0.645,
+   "cx2": 0.645,
+   "fy": 0.72
+  },
+  "verdad": {
+   "src": "0027",
+   "in": 2.02,
+   "out": 3.35,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     2.1,
+     "l'heure"
+    ],
+    [
+     2.45,
+     "de vérité*"
+    ]
+   ],
+   "cx": 0.5,
+   "cx2": 0.5,
+   "fy": 0.38
+  },
+  "malade": {
+   "src": "0027",
+   "in": 3.62,
+   "out": 5.42,
+   "voz": 1,
+   "z": [
+    1.06,
+    1.1
+   ],
+   "pal_fr": [
+    [
+     3.7,
+     "elle pue*"
+    ],
+    [
+     4.26,
+     "de malade mental"
+    ]
+   ],
+   "cx": 0.505,
+   "cx2": 0.505,
+   "fy": 0.38
+  },
+  "textura": {
+   "src": "0027",
+   "in": 16.45,
+   "out": 19.65,
+   "voz": 1,
+   "z": [
+    1,
+    1.03
+   ],
+   "pal_fr": [
+    [
+     16.5,
+     "oh"
+    ],
+    [
+     17.55,
+     "la texture"
+    ],
+    [
+     18.35,
+     "est dégueulasse*"
+    ]
+   ],
+   "cx": 0.495,
+   "cx2": 0.495,
+   "fy": 0.38
+  },
+  "bocado": {
+   "src": "0027",
+   "in": 32.55,
+   "out": 33.95,
+   "voz": 0,
+   "z": [
+    1.2,
+    1.3
+   ],
+   "pal_fr": [],
+   "cx": 0.5,
+   "cx2": 0.5,
+   "fy": 0.38
+  },
+  "mange": {
+   "src": "0027",
+   "in": 41.85,
+   "out": 44.5,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     41.95,
+     "je suis même"
+    ],
+    [
+     42.2,
+     "pas sûre"
+    ],
+    [
+     42.6,
+     "que ça se mange*"
+    ],
+    [
+     43.3,
+     "comme ça"
+    ]
+   ],
+   "cx": 0.505,
+   "cx2": 0.505,
+   "fy": 0.38
+  },
+  "comer": {
+   "src": "0027",
+   "in": 46.95,
+   "out": 50.9,
+   "voz": 1,
+   "z": [
+    1.1,
+    1.13
+   ],
+   "pal_fr": [
+    [
+     47.0,
+     "non mais"
+    ],
+    [
+     47.4,
+     "je suis pas sûre"
+    ],
+    [
+     48.0,
+     "que ça se mange*"
+    ],
+    [
+     48.75,
+     "ce que je viens"
+    ],
+    [
+     49.4,
+     "de manger"
+    ]
+   ],
+   "cx": 0.515,
+   "cx2": 0.515,
+   "fy": 0.38
+  },
+  "viens": {
+   "src": "0027",
+   "in": 63.38,
+   "out": 65.0,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "pal_fr": [
+    [
+     63.4,
+     "pupi"
+    ],
+    [
+     63.8,
+     "viens*"
+    ],
+    [
+     64.35,
+     "goûte"
+    ]
+   ],
+   "cx": 0.5,
+   "cx2": 0.5,
+   "fy": 0.38
+  },
+  "mira": {
+   "src": "0027",
+   "in": 82.12,
+   "out": 83.35,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     82.15,
+     "mais qu'est-ce que"
+    ],
+    [
+     82.6,
+     "tu racontes ?"
+    ]
+   ],
+   "cx": 0.5,
+   "cx2": 0.5,
+   "fy": 0.38
+  },
+  "beurk": {
+   "src": "0027",
+   "in": 83.85,
+   "out": 85.0,
+   "voz": 1,
+   "z": [
+    1.05,
+    1.08
+   ],
+   "pal_fr": [
+    [
+     84.0,
+     "beurk*"
+    ]
+   ],
+   "cx": 0.84,
+   "cx2": 0.84,
+   "fy": 0.38
+  },
+  "traga": {
+   "src": "0027",
+   "in": 110.0,
+   "out": 112.95,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     110.1,
+     "moi je l'ai avalé*"
+    ],
+    [
+     111.7,
+     "ça se mange pas !"
+    ]
+   ],
+   "cx": 0.5,
+   "cx2": 0.5,
+   "fy": 0.38
+  },
+  "voila": {
+   "src": "0027",
+   "in": 133.4,
+   "out": 134.25,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "pal_fr": [
+    [
+     133.5,
+     "ben voilà"
+    ]
+   ],
+   "cx": 0.49,
+   "cx2": 0.49,
+   "fy": 0.38
+  },
+  "adios": {
+   "src": "0027",
+   "in": 134.82,
+   "out": 137.0,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.12
+   ],
+   "pal_fr": [
+    [
+     134.86,
+     "la vidéo"
+    ],
+    [
+     135.2,
+     "est finie"
+    ],
+    [
+     135.85,
+     "j'espère que"
+    ],
+    [
+     136.2,
+     "vous avez kiffé*"
+    ]
+   ],
+   "cx": 0.49,
+   "cx2": 0.49,
+   "fy": 0.38
+  },
+  "e_cafe": {
+   "src": "0003",
+   "in": 3.06,
+   "out": 5.1,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_hoy": {
+   "src": "0003",
+   "in": 5.1,
+   "out": 7.21,
+   "voz": 1,
+   "z": [
+    1.12,
+    1.14
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_falta": {
+   "src": "0003",
+   "in": 7.21,
+   "out": 9.38,
+   "voz": 1,
+   "z": [
+    1,
+    1.03
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_fruta": {
+   "src": "0003",
+   "in": 9.38,
+   "out": 13.6,
+   "voz": 1,
+   "z": [
+    1.1,
+    1.2
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_nivel": {
+   "src": "0009",
+   "in": 1.3,
+   "out": 4.9,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_lluvia": {
+   "src": "0009",
+   "in": 4.9,
+   "out": 9.02,
+   "voz": 1,
+   "z": [
+    1.07,
+    1.1
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_esperemos": {
+   "src": "0009",
+   "in": 9.06,
+   "out": 10.35,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cara": 1
+  },
+  "e_huele1": {
+   "src": "0015",
+   "in": 3.92,
+   "out": 6.14,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "fy": 0.38,
+   "cx": 0.52,
+   "cx2": 0.52
+  },
+  "e_huele2": {
+   "src": "0015",
+   "in": 6.26,
+   "out": 8.5,
+   "voz": 1,
+   "z": [
+    1.15,
+    1.2
+   ],
+   "fy": 0.42,
+   "cx": 0.53,
+   "cx2": 0.53
+  },
+  "e_nose": {
+   "src": "0017",
+   "in": 25.9,
+   "out": 26.95,
+   "voz": 1,
+   "z": [
+    1,
+    1.03
+   ],
+   "fy": 0.38,
+   "cx": 0.53,
+   "cx2": 0.53
+  },
+  "e_casa": {
+   "src": "0017",
+   "in": 29.5,
+   "out": 30.3,
+   "voz": 1,
+   "z": [
+    1.1,
+    1.1
+   ],
+   "fy": 0.38,
+   "cx": 0.53,
+   "cx2": 0.53
+  },
+  "e_chill": {
+   "src": "0019",
+   "in": 0,
+   "out": 2.48,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cx": 0.6,
+   "cx2": 0.62
+  },
+  "e_trafico": {
+   "src": "0019",
+   "in": 2.48,
+   "out": 7.0,
+   "voz": 1,
+   "z": [
+    1.05,
+    1.1
+   ],
+   "fy": 0.38,
+   "cx": 0.62,
+   "cx2": 0.66
+  },
+  "e_no": {
+   "src": "0026",
+   "in": 28.12,
+   "out": 30.24,
+   "voz": 1,
+   "z": [
+    1.02,
+    1.04
+   ],
+   "fy": 0.72,
+   "cx": 0.45,
+   "cx2": 0.45
+  },
+  "e_pincha": {
+   "src": "0026",
+   "in": 61.62,
+   "out": 62.68,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.1
+   ],
+   "fy": 0.72,
+   "cx": 0.51,
+   "cx2": 0.51
+  },
+  "e_verdad": {
+   "src": "0027",
+   "in": 6.2,
+   "out": 7.42,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cx": 0.5,
+   "cx2": 0.5
+  },
+  "e_apesta": {
+   "src": "0027",
+   "in": 7.45,
+   "out": 8.95,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.12
+   ],
+   "fy": 0.38,
+   "cx": 0.5,
+   "cx2": 0.5
+  },
+  "e_prueba": {
+   "src": "0027",
+   "in": 65.4,
+   "out": 67.45,
+   "voz": 1,
+   "z": [
+    1.08,
+    1.1
+   ],
+   "fy": 0.38,
+   "cx": 0.5,
+   "cx2": 0.5
+  },
+  "e_joder": {
+   "src": "0027",
+   "in": 69.3,
+   "out": 71.2,
+   "voz": 1,
+   "z": [
+    1,
+    1.02
+   ],
+   "fy": 0.38,
+   "cx": 0.42,
+   "cx2": 0.42
+  },
+  "e_mastica": {
+   "src": "0027",
+   "in": 77.3,
+   "out": 79.75,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cx": 0.46,
+   "cx2": 0.5
+  },
+  "e_nosecome": {
+   "src": "0027",
+   "in": 117.4,
+   "out": 119.3,
+   "voz": 1,
+   "z": [
+    1,
+    1
+   ],
+   "fy": 0.38,
+   "cx": 0.5,
+   "cx2": 0.5
+  },
+  "e_nose2": {
+   "src": "0017",
+   "in": 27.48,
+   "out": 28.68,
+   "voz": 1,
+   "z": [
+    1.12,
+    1.15
+   ],
+   "fy": 0.38,
+   "cx": 0.53,
+   "cx2": 0.53
+  }
+ },
+ "videos": {
+  "FR-principal": [
+   "cafe",
+   "dire",
+   "journee",
+   "fruit",
+   "servie",
+   "pluie",
+   "super",
+   "ok",
+   "cherche",
+   "espere",
+   "huele",
+   "huele2",
+   "huele3",
+   "trafic",
+   "klaxon",
+   "casa",
+   "dura",
+   "culo",
+   "pue",
+   "verdad",
+   "malade",
+   "textura",
+   "bocado",
+   "mange",
+   "comer",
+   "viens",
+   "mira",
+   "beurk",
+   "traga",
+   "voila",
+   "adios"
+  ],
+  "FR-prueba-1-ca-se-mange": [
+   "mange",
+   "comer",
+   "fruit",
+   "huele",
+   "huele2",
+   "huele3",
+   "dura",
+   "culo",
+   "pue",
+   "verdad",
+   "malade",
+   "bocado",
+   "mira",
+   "beurk",
+   "traga",
+   "voila",
+   "adios"
+  ],
+  "FR-prueba-2-l-odeur": [
+   "verdad",
+   "malade",
+   "fruit",
+   "super",
+   "ok",
+   "cherche",
+   "espere",
+   "huele",
+   "huele2",
+   "huele3",
+   "casa",
+   "dura",
+   "culo",
+   "pue",
+   "textura",
+   "beurk",
+   "voila",
+   "adios"
+  ],
+  "FR-prueba-3-bali-chill": [
+   "trafic",
+   "klaxon",
+   "cafe",
+   "dire",
+   "journee",
+   "fruit",
+   "servie",
+   "pluie",
+   "bocado",
+   "mange",
+   "voila",
+   "adios"
+  ],
+  "ES-principal": [
+   "e_cafe",
+   "e_hoy",
+   "e_falta",
+   "e_fruta",
+   "e_nivel",
+   "e_lluvia",
+   "e_esperemos",
+   "super",
+   "e_huele1",
+   "e_huele2",
+   "e_nose",
+   "e_nose2",
+   "e_casa",
+   "e_chill",
+   "e_trafico",
+   "casa",
+   "dura",
+   "e_no",
+   "culo",
+   "e_pincha",
+   "e_verdad",
+   "e_apesta",
+   "textura",
+   "bocado",
+   "viens",
+   "e_prueba",
+   "e_joder",
+   "mira",
+   "beurk",
+   "traga",
+   "e_nosecome"
+  ],
+  "ES-prueba-1-no-se-come": [
+   "traga",
+   "e_fruta",
+   "e_huele1",
+   "e_huele2",
+   "dura",
+   "culo",
+   "e_pincha",
+   "textura",
+   "bocado",
+   "viens",
+   "e_prueba",
+   "mira",
+   "beurk",
+   "e_nosecome"
+  ],
+  "ES-prueba-2-apesta": [
+   "e_verdad",
+   "e_apesta",
+   "e_fruta",
+   "super",
+   "e_huele1",
+   "e_huele2",
+   "e_nose",
+   "e_nose2",
+   "e_casa",
+   "casa",
+   "dura",
+   "culo",
+   "textura",
+   "bocado",
+   "beurk",
+   "e_nosecome"
+  ],
+  "ES-prueba-3-bali-chill": [
+   "e_chill",
+   "e_trafico",
+   "e_cafe",
+   "e_hoy",
+   "e_falta",
+   "e_fruta",
+   "e_nivel",
+   "e_lluvia",
+   "e_esperemos",
+   "bocado",
+   "mira",
+   "beurk",
+   "e_nosecome"
+  ]
+ }
+}

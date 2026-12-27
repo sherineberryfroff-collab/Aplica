@@ -5,3 +5,8 @@ Carpeta de trabajo con `raw/NNNN.mp4` (o `graded/` con el LUT, misma duración),
 3. `node animacion/render.mjs props.json v.mp4 pub` pinta las capas (`animacion/src/Vlog.jsx`), y ffmpeg une audio.wav.
 4. Montaje limpio (lo primero que revisa Sherine): `montaje_limpio.json`, `SFX=sfx_limpio.json`, y `"limpio": true` en el props.
 5. Copia para color: `FPS=60 DIEZ=1 SFX=sfx_limpio.json PROPS=pm.json AUDIO=audio_m.wav base.py montaje_limpio.json maestro.mp4 2160` (HEVC 10 bits, sin barridos). Cuando vuelva con LUT, va como `base` en el render con los tiempos de pm.json.
+
+## Sistema actual (27/12/2026): un banco de planos que se colorea una sola vez
+`vlog.json` = todos los planos (`planos`) y el orden de cada vídeo (`videos`, FR y ES, principal y 3 pruebas). `z` es el zoom sobre el plano abierto (1 = todo el fondo posible).
+1. `banco.py 1080 30 banco30.mp4` (borrador) y `banco.py 2160 60 banco60.mp4 10` (HEVC 10 bits, lo que Sherine colorea). Guarda `tomas.json` con el segundo de cada plano.
+2. `montar.py VIDEO banco.mp4 banco_1080_30/tomas.json 1080 30 salida.mp4`. Con el color puesto: mismo comando con su archivo y `banco_2160_60/tomas.json`, 2160 y 60. El sonido sale siempre de `raw/`.
