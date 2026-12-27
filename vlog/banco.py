@@ -13,6 +13,19 @@ t=0
 for r in R:
     r["b"]=min(r["b"],L[r["src"]]-.03); r["n"]=round((r["b"]-r["a"])*FPS); r["t"]=t/FPS; t+=r["n"]
 json.dump(R,open(f"{DIR}/tomas.json","w"))
+def hacer10(r,o,cx,clave):
+    # 10 bits: se amplía cada plano YUV por separado, sin pasar por RGB (mismo color exacto que el original y menos trabajo)
+    a,b=r["a"],r["b"];x=np.clip(cx*3840-607.5,0,3840-1215);x0=int(x.min())//4*4;cw=min(3840-x0,(int(x.max())+1215+8-x0+3)//4*4);z=W/1215
+    p=subprocess.Popen(["ffmpeg","-v","error","-threads","2","-ss",str(a),"-t",str(b-a+.3),"-i",f"raw/{r['src']}.mp4","-map","0:v:0","-vf",f"fps={FPS},crop={cw}:2160:{x0}:0","-f","rawvideo","-pix_fmt","yuv420p10le","-"],stdout=subprocess.PIPE)
+    e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","yuv420p10le","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx265","-preset","ultrafast","-crf","12","-tag:v","hvc1","-x265-params","log-level=error:pools=4:frame-threads=2:rc-lookahead=8","-color_range","tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",o],stdin=subprocess.PIPE)
+    n=cw*2160*3;q0=None
+    for i in range(r["n"]):
+        q=p.stdout.read(n)
+        if len(q)==n: q0=np.frombuffer(q,np.uint16)
+        k=cw*2160;c=k//4;dx=x[i]-x0
+        for pl,sw,sh,w,h,d in((q0[:k],cw,2160,W,H,dx),(q0[k:k+c],cw//2,1080,W//2,H//2,dx/2),(q0[k+c:],cw//2,1080,W//2,H//2,dx/2)):
+            e.stdin.write(np.minimum(cv2.warpAffine(pl.reshape(sh,sw),np.float32([[z,0,-d*z],[0,z,0]]),(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),1023))
+    e.stdin.close();e.wait();p.kill();open(o+".j","w").write(clave)
 def hacer(r):
     o=f"{DIR}/{r['src']}_{r['a']:.2f}.mp4"; r["f"]=o
     a,b=r["a"],r["b"]; ts=a+np.arange(r["n"])/FPS
@@ -25,6 +38,7 @@ def hacer(r):
         cx=np.interp(ts,kt,kc)
     clave=json.dumps([r["src"],a,b,W,FPS,D,round(float(cx.sum()),3)])
     if os.path.exists(o+".j") and open(o+".j").read()==clave: return
+    if D: return hacer10(r,o,cx,clave)
     B=2 if D else 1;pix="rgb48le" if D else "rgb24"; w=1215; hq=D
     vf=f"fps={FPS}" if hq else f"fps={FPS},scale=1920:1080:flags=area"; sw,sh=(3840,2160) if hq else (1920,1080)
     p=subprocess.Popen(["ffmpeg","-v","error","-threads","2","-ss",str(a),"-t",str(b-a+.3),"-i",f"raw/{r['src']}.mp4","-map","0:v:0","-vf",vf,"-f","rawvideo","-pix_fmt",pix,"-"],stdout=subprocess.PIPE)
@@ -38,7 +52,7 @@ def hacer(r):
         e.stdin.write(cv2.warpAffine(fr,np.float32([[z,0,-x*z],[0,z,0]]),(W,H),flags=cv2.INTER_CUBIC if D else cv2.INTER_LINEAR).tobytes())
     e.stdin.close();e.wait();p.kill();open(o+".j","w").write(clave)
 cv2.setNumThreads(1)
-with ThreadPoolExecutor(4) as ex:list(ex.map(hacer,R))
+with ThreadPoolExecutor(3 if D else 4) as ex:list(ex.map(hacer,R))
 open(f"{DIR}/l.txt","w").write("".join(f"file '{os.path.abspath(r['f'])}'\n" for r in R))
 subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",f"{DIR}/l.txt","-c","copy",*(["-tag:v","hvc1"] if D else []),OUT],check=True)
 print("tomas",len(R),"dur",t/FPS)
