@@ -14,3 +14,6 @@ Límite de la carpeta del proyecto: 500 MiB por archivo; con `CRF=14.5` delante,
 
 ## Color de Sherine
 `hacer_cube.py sin.mp4 con.mov tiempos.json lut/sherine.cube` saca su LUT comparando el mismo corte con y sin color (se comprueba con `sacar_lut.py`). `color.json` ajusta cada clip (luces, luz general, piel). `color.py fotos` crea los LUT y una comparación, `colorear.py 2160_60 banco60_nat.mp4` los aplica al banco. Después, `montar.py` como siempre.
+
+## Capas (subtítulos, título, cristal, sonidos)
+Monta los ocho con `banco30_nat.mp4` en `nat/`, enlázalos en `pub/` y lanza `terminar.py VIDEO`: `capas.py` decide qué lleva cada vídeo según sus planos e idioma, Remotion lo pinta (`Vlog.jsx`) y se mezclan los efectos. Sale `fin/VIDEO.mp4`.
