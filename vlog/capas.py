@@ -13,10 +13,11 @@ def capa(tipo,s=None,g=.35,**k):
 FT=min(2.2,max(1.8,S[0]["d"]))
 EST=lambda x,y,px,giro=0,img="n_estrella_g":dict(x=x,y=y,px=px,giro=giro,img=img)
 n_=N.split("-")[2] if "prueba" in N else "0"
-if n_=="0": capa("cuentas",renglones=[[fr("LE FRUIT","LA FRUTA"),500,985],[fr("QUI PUE","QUE APESTA"),fr(560,520),1115]],firma="berryvlog",y=1250,fin=FT,d=fr(116,100),piezas=[EST(165,850,250,-12,"durian_medio2"),EST(925,905,120,14),EST(150,1235,86,-10,"n_estrella_p")])
+if n_=="0": capa("cuentas",renglones=[[fr("LE FRUIT","LA FRUTA"),500,985],[fr("QUI PUE","QUE APESTA"),fr(560,520),1115]],firma="berryvlog",y=1250,fin=FT,d=fr(116,100),piezas=[EST(165,850,250,-12,"durian_medio2"),EST(925,905,120,14),EST(150,1200,86,-10,"n_estrella_p")])
 elif n_=="1": capa("nota",titulo=fr("ça se mange ?","esto no se come"),app=fr("Notes","Notas"),px=fr(100,88),y=1335,fin=FT,globo="berryvlog",dichos=[[round(a(q["id"],t),3),x.replace("*","")] for q in S[:2] for t,x in P[q["id"]].get("pal_es" if ES else "pal_fr",[])],objeto=dict(img="durian_medio",x=715,y=235,alto=215,giro=12),piezas=[EST(-6,0,84,-14)])
 elif n_=="2": capa("ventana",palabra=fr("l'odeur","¿a qué huele"),etiqueta=fr("du durian","un durian?"),y=1258,fin=FT,px=fr(162,100),cursor=dict(x=606,y=140,px=92),piezas=[EST(690,14,150,12,"n_estrella_cromo"),EST(12,190,84,-12,"n_estrella_p")])
-else: capa("fuentes",grande="Bali",encima=fr("pas si chill","no tan chill"),firma="berryvlog",y=430,fin=FT,objeto=dict(img="n_gato_gafas",x=790,y=78,alto=205,giro=7),piezas=[EST(40,215,100,-12)])
+elif os.environ.get("AP3","tareas")=="tareas": capa("tareas",titulo=fr("Bali pas si chill","Bali no tan chill"),tareas=[[fr("le trafic","el tráfico"),0],[fr("les klaxons","los cláxones"),.7],["chill",None]],px=fr(96,92),globo="berryvlog",y=560,fin=FT,objeto=dict(img="n_gato_gafas",x=665,y=335,alto=235,giro=7),piezas=[EST(4,424,92,-12)])
+else: capa("camara",video=N+".mp4",foco=[0,-250],lineas=["Bali",fr("pas si chill","no tan chill")],firma="berryvlog",y=600,fin=FT,objeto=dict(img="n_gato_gafas",x=790,y=500,alto=230,giro=7),piezas=[EST(10,60,100,-12)])
 def pega(img,d,h,x,y,alto,giro=0,k=1,s="pop",g=.3,**m): capa("objeto",s,g,img=f"rec/{img}.png",desde=d,hasta=h,x=x,y=y,alto=alto,giro=giro,k=k,**m)
 i=hay("cafe","e_cafe")
 if i:
@@ -24,7 +25,7 @@ if i:
     pega("suero_cafe",a(i,c)-.1,fin(i)+.6,200,185,590,s="swish",anima="cuelga");pega("suero_redbull",a(i,r)-.1,fin(i)+.6,850,185,590,k=2,s="swish",anima="cuelga");pega("gatob_redbull",max(a(i,r)+.12,FT if n_=="0" else 0),fin(i)+.6,800,940,330,giro=5)
 PZ=lambda img,x,y,alto,giro=0:dict(img="n_"+img,x=x,y=y,alto=alto,giro=giro)   # pinza que sujeta una tarjeta (x en %, y en px desde su borde de arriba)
 dibuja=lambda d,h,*l:capa("garabatos",desde=d,hasta=h,lista=[dict(tipo=t,x=x,y=y,px=px,**m) for t,x,y,px,m in l])
-if n_=="0": dibuja(0,FT,("olor",165,680,100,{}))
+if n_=="0": dibuja(0,FT-.3,("olor",165,680,100,{}))
 i=next((s["id"] for s in S for _,x in P[s["id"]].get("pal_es" if ES else "pal_fr",[]) if x.lower().rstrip("*") in("de sensations fortes","sensaciones fuertes","de sensaciones fuertes")),None)
 if i:
     d=next(a(i,t) for t,x in P[i]["pal_es" if ES else "pal_fr"] if "fortes" in x or "fuertes" in x);h=min(fin(i),d+1.3);pega("n_fuego",d,h,215,1200,230,giro=-8);pega("n_fuego",d+.1,h,865,1200,230,giro=8,k=3,s=None)
@@ -40,7 +41,7 @@ DEN=[]
 def mete(i,img,x,y,alto,d=.3,h=None,giro=0,g=.3,**m):
     if i in T: DEN.append(dict(plano=i,t=T[i]["t"]+d,h=h or fin(i),img=img,x=x,y=y,alto=alto,giro=giro,**m));F.append([T[i]["t"]+d,"pop",g])
 i=hay("trafic","e_chill")
-if i: mete(i,"n_gato_gafas",*((733,1125) if i=="trafic" else (195,1290)),330,d=next((a(i,t) for t,x in P[i].get("pal_es" if ES else "pal_fr",[]) if "stressant" in x or "chill" in x),T[i]["t"]+1)-T[i]["t"],detras=0,sigue=1)
+if i: mete(i,"n_gato_gafas",*((733,1125) if i=="trafic" else (195,1290)),330,d=max(FT if T[i]["t"]==0 else 0,next((a(i,t) for t,x in P[i].get("pal_es" if ES else "pal_fr",[]) if "stressant" in x or "chill" in x),T[i]["t"]+1))-T[i]["t"],detras=0,sigue=1)
 mete("servie","gato_26",55,900,370,d=1.23,giro=-14,sigue=1)
 mete("pue","n_bolsa",930,1400,430,d=.5);mete("malade","n_mono0",150,806,370,d=.35);mete("textura","gato_33",165,806,350,d=1.2)
 mete("e_huele1","gato_36",130,985,380,d=.5,sigue=1);mete("e_no","gato_29",250,836,330,d=.25);mete("e_pincha","gatob_llora",120,836,250,d=.35);mete("e_apesta","n_mono0",150,806,370,d=.3)
@@ -64,7 +65,7 @@ if i: F+=[[T[i]["t"]+.1,"rise",.18],[T[i]["t"]+.45,"ding",.22]]   # la fruta se 
 if "beurk" in T:
     capa("letras3d","swish",.35,desde=T["beurk"]["t"]+.05,hasta=fin("beurk"),texto=fr("BEURK","PUAJ"),y=1290,alto=190 if not ES else 215)
 u=hay("adios","e_nosecome");d=T[u]["t"]+(.9 if u=="adios" else .75)
-capa("frase","pop",.3,desde=d,hasta=FIN+9,y=1165 if u=="adios" else 1235,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88,pinza=[PZ("chincheta",98,-10,100,8)]);pega("n_mano",d+.45,FIN+9,865,1232 if u=="adios" else 1302,112,giro=-8,s="click",g=.5)
+capa("frase","pop",.3,desde=d,hasta=FIN+9,y=1165 if u=="adios" else 1200,lineas=[fr("t'aurais |goûté|, toi ?","¿tú lo |probarías|?")],px=88,pinza=[PZ("chincheta",98,-10,100,8)]);pega("n_mano",d+.45,FIN+9,865,1232 if u=="adios" else 1267,112,giro=-8,s="click",g=.5)
 f=f"props/{N}.cabezas.json"   # rombo de los Sims siguiendo a cada persona en la cocina (cabezas.py)
 if os.path.exists(f):
     K=json.load(open(f));CH={"casa":120,"dura":130,"culo":100,"pue":130}
